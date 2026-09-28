@@ -1,0 +1,19 @@
+{
+ "id": "gwey1025/gemma4-swe-agent-v1",
+ "title": "Gemma 4 SWE Agent v1 (safe-A+ bundle)",
+ "code_file": "gemma4-swe-agent-v1.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_tpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "metric/gemma-4-developer-agent-wheelhouse"
+ ],
+ "competition_sources": [
+  "gemma-4-developer-agent"
+ ],
+ "kernel_sources": [],
+ "model_sources": []
+}
