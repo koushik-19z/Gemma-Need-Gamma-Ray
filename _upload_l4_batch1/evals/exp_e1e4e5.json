@@ -1,0 +1,30 @@
+{
+ "slug": "g4-eval-e1e4e5",
+ "backend": "vllm",
+ "machine_shape": "l4x4",
+ "concurrency": 1,
+ "session_budget_h": 8.0,
+ "bench_main": false,
+ "runs": [
+  {
+   "name": "nb5_ctrl",
+   "bundle": "nb5",
+   "split": "ids:fastapi_14786,fastapi_14372,fastapi_14301,rich_2943,rich_3882,rich_3905,fastapi_14794,rich_3043,rich_3930,fastapi_15800"
+  },
+  {
+   "name": "nb5_contract",
+   "bundle": "nb5_contract",
+   "split": "ids:fastapi_14786,fastapi_14372,fastapi_14301,rich_2943,rich_3882,rich_3905,fastapi_14794,rich_3043,rich_3930,fastapi_15800"
+  },
+  {
+   "name": "nb5_t1",
+   "bundle": "nb5_t1",
+   "split": "ids:fastapi_14786,fastapi_14372,fastapi_14301,rich_2943,rich_3882,rich_3905,fastapi_14794,rich_3043,rich_3930,fastapi_15800"
+  },
+  {
+   "name": "nb5_tk2k",
+   "bundle": "nb5_tk2k",
+   "split": "ids:fastapi_14786,fastapi_14372,fastapi_14301,rich_2943,rich_3882,rich_3905,fastapi_14794,rich_3043,rich_3930,fastapi_15800"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "slug": "g4-eval-p1-calib",
+ "backend": "vllm",
+ "machine_shape": "l4x4",
+ "concurrency": 1,
+ "session_budget_h": 5.0,
+ "bench_main": true,
+ "runs": [
+  {
+   "name": "nb5_l4calib",
+   "bundle": "nb5",
+   "split": "ids:fastapi_14786,fastapi_14372,fastapi_14301,rich_2943,rich_3882,rich_3905,fastapi_14794,rich_3043,rich_3930,fastapi_15800"
+  },
+  {
+   "name": "nb018_l4calib",
+   "bundle": "nb018",
+   "split": "ids:fastapi_14786,fastapi_14372,fastapi_14301,rich_2943,rich_3882,rich_3905,fastapi_14794,rich_3043,rich_3930,fastapi_15800"
+  }
+ ]
+}

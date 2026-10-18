@@ -1,0 +1,32 @@
+08:21:32 RUN_CFG {"slug": "g4-eval-p1-calib", "backend": "vllm", "machine_shape": "l4x4", "concurrency": 1, "session_budget_h": 5.0, "bench_main": true, "runs": [{"name": "nb5_l4calib", "bundle": "nb5", "split": "ids:fastapi_14786,fastapi_14372,fastapi_14301,rich_2943,rich_3882,rich_3905,fastapi_14794,rich_3043,rich_3930,fastapi_15800"}, {"name": "nb018_l4calib", "bundle": "nb018", "split": "ids:fastapi_14786,fastapi_14372,fastapi_14301,rich_2943,rich_3882,rich_3905,fastapi_14794,rich_3043,rich_3930,fastapi_15800"}]}
+08:21:32 $ nproc; free -g | head -2; df -h /tmp /kaggle/working | tail -2; nvidia-smi -L 2>/dev/null || true
+08:21:32 46
+               total        used        free      shared  buff/cache   available
+Mem:             188           1         182           0           5         185
+overlay         8.0T  7.0T  1.1T  87% /
+/dev/loop2       20G  228K   20G   1% /kaggle/working
+GPU 0: NVIDIA L4 (UUID: GPU-2d266b04-d94d-ea39-a9d3-2eb609793e9f)
+GPU 1: NVIDIA L4 (UUID: GPU-e5d8193f-2b21-bbcc-002e-e3d129eb6aa6)
+GPU 2: NVIDIA L4 (UUID: GPU-30007253-7d7f-eabd-3513-efdf78e15a22)
+GPU 3: NVIDIA L4 (UUID: GPU-8f889cb1-2182-9504-6518-4036d3a475f3)
+08:21:33 DATA = /kaggle/input/competitions/gemma-4-developer-agent WHEELHOUSE = /kaggle/input/datasets/metric/gemma-4-developer-agent-wheelhouse
+08:21:42 preinstalled torch: 2.10.0+cu128 (the L4 shape runs offline, so it is used as-is, like the official notebook)
+08:21:42 $ /usr/bin/python3 -m pip install -q --no-deps --force-reinstall /tmp/wheelhouse/adk_eval_core-0.1.0-py3-none-any.whl /tmp/wheelhouse/adk_submission-0.2.13-py3-none-any.whl /tmp/wheelhouse/anthropic-1.4.0-py3-none-any.whl /tmp/wheelhouse/apache_tvm_ffi-0.1.13.post3-cp312-cp312-manylinux_2_24_x86_64.ma
+08:22:33 $ /usr/bin/python3 -c 'import swegemma, google.adk, litellm; print("adk", google.adk.__version__)'
+08:23:02 adk 1.36.1
+08:29:08 vLLM up after 350s
+08:29:08 VLLM[main] (Worker_TP0 pid=801) INFO 10-18 08:28:18 [gpu_worker.py:436] Available KV cache memory: 10.61 GiB
+08:29:08 VLLM[main] OFILER_ESTIMATE_CUDAGRAPHS=1). This will become the default in v0.19. The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8036 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9964.
+08:29:08 VLLM[main] OFILER_ESTIMATE_CUDAGRAPHS=1). This will become the default in v0.19. The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8036 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9964.
+08:29:08 VLLM[main] OFILER_ESTIMATE_CUDAGRAPHS=1). This will become the default in v0.19. The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8036 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9964.
+08:29:08 VLLM[main] OFILER_ESTIMATE_CUDAGRAPHS=1). This will become the default in v0.19. The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8036 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9964.
+08:29:08 VLLM[main] (EngineCore pid=640) INFO 10-18 08:28:18 [kv_cache_utils.py:1319] GPU KV cache size: 46,352 tokens
+08:29:08 VLLM[main] (EngineCore pid=640) INFO 10-18 08:28:18 [kv_cache_utils.py:1324] Maximum concurrency for 32,768 tokens per request: 8.74x
+08:29:24 BENCH main base ma-4/other/gemma-4-31b-it-qat-w4a16-ct/2 decode#0: 512 tok in 16.3s = 31.4 tok/s (prompt 27)
+08:29:37 BENCH main base ma-4/other/gemma-4-31b-it-qat-w4a16-ct/2 decode#1: 512 tok in 12.9s = 39.5 tok/s (prompt 27)
+08:29:53 BENCH main base ma-4/other/gemma-4-31b-it-qat-w4a16-ct/2 prefill: 20026 prompt tok in 15.1s
+08:29:53 RUN nb5_l4calib: bundle=nb5 eval={'timeout_seconds': 240, 'max_tool_calls': 28, 'max_time_minutes': 8, 'max_turns': 80} split=ids:fastapi_14786,fastapi_14372,fastapi_14301,rich_2943,rich_3882,rich_3905,fastapi_14794,rich_3043,rich_3930,fastapi_15800 tasks=10
+08:29:53 RUN_FAILED nb5_l4calib: RuntimeError: asyncio.run() cannot be called from a running event loop
+08:29:53 RUN nb018_l4calib: bundle=nb018 eval={'timeout_seconds': 240, 'max_tool_calls': 28, 'max_time_minutes': 8, 'max_turns': 80} split=ids:fastapi_14786,fastapi_14372,fastapi_14301,rich_2943,rich_3882,rich_3905,fastapi_14794,rich_3043,rich_3930,fastapi_15800 tasks=10
+08:29:53 RUN_FAILED nb018_l4calib: RuntimeError: asyncio.run() cannot be called from a running event loop
+08:29:58 ALL_DONE after 0.14 h
