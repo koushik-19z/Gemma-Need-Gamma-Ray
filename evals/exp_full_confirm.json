@@ -1,0 +1,30 @@
+{
+ "slug": "g4-eval-full-confirm",
+ "backend": "vllm",
+ "machine_shape": "l4x4",
+ "concurrency": 1,
+ "session_budget_h": 8.0,
+ "bench_main": false,
+ "runs": [
+  {
+   "name": "nb5_ctrl_full",
+   "bundle": "nb5",
+   "split": "clean"
+  },
+  {
+   "name": "nb5_contract_full",
+   "bundle": "nb5_contract",
+   "split": "clean"
+  },
+  {
+   "name": "nb5_t1_full",
+   "bundle": "nb5_t1",
+   "split": "clean"
+  },
+  {
+   "name": "nb5_tk2k_full",
+   "bundle": "nb5_tk2k",
+   "split": "clean"
+  }
+ ]
+}
