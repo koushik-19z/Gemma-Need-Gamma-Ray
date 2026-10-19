@@ -1,0 +1,996 @@
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+11:42:28 RUN_CFG {"slug": "g4-eval-full-confirm", "backend": "vllm", "machine_shape": "l4x4", "concurrency": 1, "session_budget_h": 8.0, "bench_main": false, "runs": [{"name": "nb5_ctrl_full", "bundle": "nb5", "split": "ids:fastapi_11194,fastapi_13537,fastapi_13920,fastapi_14258,fastapi_14301,fastapi_14306,fastapi_14372,fastapi_14419,fastapi_14448,fastapi_14458,fastapi_14463,fastapi_14479,fastapi_14487,fastapi_14492,fastapi_14616,fastapi_14786,fastapi_14794,fastapi_14873,fastapi_14986,fastapi_15280,fastapi_15588,fastapi_15589,fastapi_15661,fastapi_15800,fastapi_5077,fastapi_5624,fastapi_9425,fastapi_9555,fastapi_9753,rich_2725,rich_2943,rich_3006,rich_3043,rich_3052,rich_3061,rich_3063,rich_3067,rich_3105,rich_3180,rich_3278,rich_3454,rich_3468,rich_3470,rich_3471,rich_3472,rich_3480,rich_3506,rich_3518,rich_3521,rich_3535,rich_3675,rich_3676,rich_3718,rich_3772,rich_3777,rich_3782,rich_3882,rich_3894,rich_3905,rich_3930,rich_3934,rich_3935,rich_3938,rich_3942,rich_3944,rich_3953,rich_4006,rich_4075,rich_4076,rich_4077,rich_4079"}, {"name": "nb5_contract_full", "bundle": "nb5_contract", "split": "ids:fastapi_11194,fastapi_13537,fastapi_13920,fastapi_14258,fastapi_14301,fastapi_14306,fastapi_14372,fastapi_14419,fastapi_14448,fastapi_14458,fastapi_14463,fastapi_14479,fastapi_14487,fastapi_14492,fastapi_14616,fastapi_14786,fastapi_14794,fastapi_14873,fastapi_14986,fastapi_15280,fastapi_15588,fastapi_15589,fastapi_15661,fastapi_15800,fastapi_5077,fastapi_5624,fastapi_9425,fastapi_9555,fastapi_9753,rich_2725,rich_2943,rich_3006,rich_3043,rich_3052,rich_3061,rich_3063,rich_3067,rich_3105,rich_3180,rich_3278,rich_3454,rich_3468,rich_3470,rich_3471,rich_3472,rich_3480,rich_3506,rich_3518,rich_3521,rich_3535,rich_3675,rich_3676,rich_3718,rich_3772,rich_3777,rich_3782,rich_3882,rich_3894,rich_3905,rich_3930,rich_3934,rich_3935,rich_3938,rich_3942,rich_3944,rich_3953,rich_4006,rich_4075,rich_4076,rich_4077,rich_4079"}, {"name": "nb5_t1_full", "bundle": "nb5_t1", "split": "ids:fastapi_11194,fastapi_13537,fastapi_13920,fastapi_14258,fastapi_14301,fastapi_14306,fastapi_14372,fastapi_14419,fastapi_14448,fastapi_14458,fastapi_14463,fastapi_14479,fastapi_14487,fastapi_14492,fastapi_14616,fastapi_14786,fastapi_14794,fastapi_14873,fastapi_14986,fastapi_15280,fastapi_15588,fastapi_15589,fastapi_15661,fastapi_15800,fastapi_5077,fastapi_5624,fastapi_9425,fastapi_9555,fastapi_9753,rich_2725,rich_2943,rich_3006,rich_3043,rich_3052,rich_3061,rich_3063,rich_3067,rich_3105,rich_3180,rich_3278,rich_3454,rich_3468,rich_3470,rich_3471,rich_3472,rich_3480,rich_3506,rich_3518,rich_3521,rich_3535,rich_3675,rich_3676,rich_3718,rich_3772,rich_3777,rich_3782,rich_3882,rich_3894,rich_3905,rich_3930,rich_3934,rich_3935,rich_3938,rich_3942,rich_3944,rich_3953,rich_4006,rich_4075,rich_4076,rich_4077,rich_4079"}, {"name": "nb5_tk2k_full", "bundle": "nb5_tk2k", "split": "ids:fastapi_11194,fastapi_13537,fastapi_13920,fastapi_14258,fastapi_14301,fastapi_14306,fastapi_14372,fastapi_14419,fastapi_14448,fastapi_14458,fastapi_14463,fastapi_14479,fastapi_14487,fastapi_14492,fastapi_14616,fastapi_14786,fastapi_14794,fastapi_14873,fastapi_14986,fastapi_15280,fastapi_15588,fastapi_15589,fastapi_15661,fastapi_15800,fastapi_5077,fastapi_5624,fastapi_9425,fastapi_9555,fastapi_9753,rich_2725,rich_2943,rich_3006,rich_3043,rich_3052,rich_3061,rich_3063,rich_3067,rich_3105,rich_3180,rich_3278,rich_3454,rich_3468,rich_3470,rich_3471,rich_3472,rich_3480,rich_3506,rich_3518,rich_3521,rich_3535,rich_3675,rich_3676,rich_3718,rich_3772,rich_3777,rich_3782,rich_3882,rich_3894,rich_3905,rich_3930,rich_3934,rich_3935,rich_3938,rich_3942,rich_3944,rich_3953,rich_4006,rich_4075,rich_4076,rich_4077,rich_4079"}]}
+11:42:28 $ nproc; free -g | head -2; df -h /tmp /kaggle/working | tail -2; nvidia-smi -L 2>/dev/null || true
+11:42:28 46
+               total        used        free      shared  buff/cache   available
+Mem:             188           1         182           0           5         185
+overlay         8.0T  7.0T  1.1T  87% /
+/dev/loop2       20G  220K   20G   1% /kaggle/working
+GPU 0: NVIDIA L4 (UUID: GPU-a5c93781-1e96-63bf-9586-c9c8967ca310)
+GPU 1: NVIDIA L4 (UUID: GPU-2ec14066-711f-525c-54dd-a225445cedbf)
+GPU 2: NVIDIA L4 (UUID: GPU-84b58012-4de1-c6dc-89ea-a8e1ff609f09)
+GPU 3: NVIDIA L4 (UUID: GPU-852acfed-3107-2a40-b145-612d6f3498ad)
+11:42:28 DATA = /kaggle/input/competitions/gemma-4-developer-agent WHEELHOUSE = /kaggle/input/datasets/metric/gemma-4-developer-agent-wheelhouse
+11:42:39 preinstalled torch: 2.10.0+cu128 (the L4 shape runs offline, so it is used as-is, like the official notebook)
+11:42:39 $ /usr/bin/python3 -m pip install -q --no-deps --force-reinstall /tmp/wheelhouse/adk_eval_core-0.1.0-py3-none-any.whl /tmp/wheelhouse/adk_submission-0.2.13-py3-none-any.whl /tmp/wheelhouse/anthropic-1.4.0-py3-none-any.whl /tmp/wheelhouse/apache_tvm_ffi-0.1.13.post3-cp312-cp312-manylinux_2_24_x86_64.ma
+11:43:32 $ /usr/bin/python3 -c 'import swegemma, google.adk, litellm; print("adk", google.adk.__version__)'
+11:44:00 adk 1.36.1
+/tmp/ipykernel_65/3742336159.py:98: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(BUNDLE_ROOT)
+
+/tmp/ipykernel_65/3742336159.py:98: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(BUNDLE_ROOT)
+11:50:06 vLLM up after 349s
+11:50:06 VLLM[main] OFILER_ESTIMATE_CUDAGRAPHS=1). This will become the default in v0.19. The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8036 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9964.
+11:50:06 VLLM[main] (Worker_TP0 pid=801) INFO 10-18 11:49:16 [gpu_worker.py:436] Available KV cache memory: 10.61 GiB
+11:50:06 VLLM[main] OFILER_ESTIMATE_CUDAGRAPHS=1). This will become the default in v0.19. The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8036 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9964.
+11:50:06 VLLM[main] OFILER_ESTIMATE_CUDAGRAPHS=1). This will become the default in v0.19. The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8036 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9964.
+11:50:06 VLLM[main] OFILER_ESTIMATE_CUDAGRAPHS=1). This will become the default in v0.19. The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8036 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9964.
+11:50:06 VLLM[main] (EngineCore pid=640) INFO 10-18 11:49:16 [kv_cache_utils.py:1319] GPU KV cache size: 46,352 tokens
+11:50:06 VLLM[main] (EngineCore pid=640) INFO 10-18 11:49:16 [kv_cache_utils.py:1324] Maximum concurrency for 32,768 tokens per request: 8.74x
+11:50:06 RUN nb5_ctrl_full: bundle=nb5 eval={'timeout_seconds': 240, 'max_tool_calls': 28, 'max_time_minutes': 8, 'max_turns': 80} split=ids:fastapi_11194,fastapi_13537,fastapi_13920,fastapi_14258,fastapi_14301,fastapi_14306,fastapi_14372,fastapi_14419,fastapi_14448,fastapi_14458,fastapi_14463,fastapi_14479,fastapi_14487,fastapi_14492,fastapi_14616,fastapi_14786,fastapi_14794,fastapi_14873,fastapi_14986,fastapi_15280,fastapi_15588,fastapi_15589,fastapi_15661,fastapi_15800,fastapi_5077,fastapi_5624,fastapi_9425,fastapi_9555,fastapi_9753,rich_2725,rich_2943,rich_3006,rich_3043,rich_3052,rich_3061,rich_3063,rich_3067,rich_3105,rich_3180,rich_3278,rich_3454,rich_3468,rich_3470,rich_3471,rich_3472,rich_3480,rich_3506,rich_3518,rich_3521,rich_3535,rich_3675,rich_3676,rich_3718,rich_3772,rich_3777,rich_3782,rich_3882,rich_3894,rich_3905,rich_3930,rich_3934,rich_3935,rich_3938,rich_3942,rich_3944,rich_3953,rich_4006,rich_4075,rich_4076,rich_4077,rich_4079 tasks=71
+/usr/local/lib/python3.12/dist-packages/google/adk/features/_feature_decorator.py:72: UserWarning: [EXPERIMENTAL] feature FeatureName.AGENT_CONFIG is enabled.
+  check_feature_enabled()
+/tmp/ipykernel_65/3742336159.py:426: UserWarning: [EXPERIMENTAL] EventsCompactionConfig: This feature is experimental and may change or be removed in future versions without notice. It may introduce breaking changes at any time.
+  events_compaction_config=EventsCompactionConfig(compaction_interval=5, overlap_size=2,  # scorer values
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d4909568-597, creating venv without pip: Command '['/tmp/swegemma_sandbox_d4909568-597_vy0ymzl2/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+/usr/local/lib/python3.12/dist-packages/google/adk/features/_feature_decorator.py:72: UserWarning: [EXPERIMENTAL] feature FeatureName.AGENT_CONFIG is enabled.
+  check_feature_enabled()
+/tmp/ipykernel_65/3742336159.py:426: UserWarning: [EXPERIMENTAL] EventsCompactionConfig: This feature is experimental and may change or be removed in future versions without notice. It may introduce breaking changes at any time.
+  events_compaction_config=EventsCompactionConfig(compaction_interval=5, overlap_size=2,  # scorer values
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d4909568-597, creating venv without pip: Command '['/tmp/swegemma_sandbox_d4909568-597_vy0ymzl2/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f11a0c47-307, creating venv without pip: Command '['/tmp/swegemma_sandbox_f11a0c47-307_hxb2cdak/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f11a0c47-307, creating venv without pip: Command '['/tmp/swegemma_sandbox_f11a0c47-307_hxb2cdak/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 35e476ee-65c, creating venv without pip: Command '['/tmp/swegemma_sandbox_35e476ee-65c_3nqvzzkq/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 35e476ee-65c, creating venv without pip: Command '['/tmp/swegemma_sandbox_35e476ee-65c_3nqvzzkq/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ced80891-625, creating venv without pip: Command '['/tmp/swegemma_sandbox_ced80891-625_pksmtw_3/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ced80891-625, creating venv without pip: Command '['/tmp/swegemma_sandbox_ced80891-625_pksmtw_3/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 05fa9767-43b, creating venv without pip: Command '['/tmp/swegemma_sandbox_05fa9767-43b_anqg6jsu/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 05fa9767-43b, creating venv without pip: Command '['/tmp/swegemma_sandbox_05fa9767-43b_anqg6jsu/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 13228350-35c, creating venv without pip: Command '['/tmp/swegemma_sandbox_13228350-35c_odcotquq/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 13228350-35c, creating venv without pip: Command '['/tmp/swegemma_sandbox_13228350-35c_odcotquq/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox fbcd8d58-71a, creating venv without pip: Command '['/tmp/swegemma_sandbox_fbcd8d58-71a_3hnhr6lr/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox fbcd8d58-71a, creating venv without pip: Command '['/tmp/swegemma_sandbox_fbcd8d58-71a_3hnhr6lr/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 1038e0aa-07e, creating venv without pip: Command '['/tmp/swegemma_sandbox_1038e0aa-07e_i262s2f3/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 1038e0aa-07e, creating venv without pip: Command '['/tmp/swegemma_sandbox_1038e0aa-07e_i262s2f3/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 45af15c5-2dc, creating venv without pip: Command '['/tmp/swegemma_sandbox_45af15c5-2dc_u3shgjv_/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 45af15c5-2dc, creating venv without pip: Command '['/tmp/swegemma_sandbox_45af15c5-2dc_u3shgjv_/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f91faf42-8ac, creating venv without pip: Command '['/tmp/swegemma_sandbox_f91faf42-8ac_4ohcz7v9/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f91faf42-8ac, creating venv without pip: Command '['/tmp/swegemma_sandbox_f91faf42-8ac_4ohcz7v9/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 727ccbcf-0fb, creating venv without pip: Command '['/tmp/swegemma_sandbox_727ccbcf-0fb_5zniblan/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 727ccbcf-0fb, creating venv without pip: Command '['/tmp/swegemma_sandbox_727ccbcf-0fb_5zniblan/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 25e60ca7-26d, creating venv without pip: Command '['/tmp/swegemma_sandbox_25e60ca7-26d_qiq_6hb5/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 25e60ca7-26d, creating venv without pip: Command '['/tmp/swegemma_sandbox_25e60ca7-26d_qiq_6hb5/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d86c1163-b0e, creating venv without pip: Command '['/tmp/swegemma_sandbox_d86c1163-b0e_agohyhbm/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d86c1163-b0e, creating venv without pip: Command '['/tmp/swegemma_sandbox_d86c1163-b0e_agohyhbm/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 261dc7c0-ac6, creating venv without pip: Command '['/tmp/swegemma_sandbox_261dc7c0-ac6_ap28i770/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 261dc7c0-ac6, creating venv without pip: Command '['/tmp/swegemma_sandbox_261dc7c0-ac6_ap28i770/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e3da9781-628, creating venv without pip: Command '['/tmp/swegemma_sandbox_e3da9781-628_wnnbngrj/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e3da9781-628, creating venv without pip: Command '['/tmp/swegemma_sandbox_e3da9781-628_wnnbngrj/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c63229e1-fde, creating venv without pip: Command '['/tmp/swegemma_sandbox_c63229e1-fde_1njb85y8/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c63229e1-fde, creating venv without pip: Command '['/tmp/swegemma_sandbox_c63229e1-fde_1njb85y8/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 89ea1d0e-49a, creating venv without pip: Command '['/tmp/swegemma_sandbox_89ea1d0e-49a_mlagoykn/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 89ea1d0e-49a, creating venv without pip: Command '['/tmp/swegemma_sandbox_89ea1d0e-49a_mlagoykn/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 91e41e3d-d9c, creating venv without pip: Command '['/tmp/swegemma_sandbox_91e41e3d-d9c_v8k4_251/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 91e41e3d-d9c, creating venv without pip: Command '['/tmp/swegemma_sandbox_91e41e3d-d9c_v8k4_251/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8e0a438f-1b1, creating venv without pip: Command '['/tmp/swegemma_sandbox_8e0a438f-1b1_imx8uwge/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8e0a438f-1b1, creating venv without pip: Command '['/tmp/swegemma_sandbox_8e0a438f-1b1_imx8uwge/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.harness.agent_runner:Task rich_4006 agent timed out.
+
+WARNING:swegemma.harness.agent_runner:Task rich_4006 agent timed out.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f7800573-848, creating venv without pip: Command '['/tmp/swegemma_sandbox_f7800573-848_9xuz1khk/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f7800573-848, creating venv without pip: Command '['/tmp/swegemma_sandbox_f7800573-848_9xuz1khk/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0743a3ef-fab, creating venv without pip: Command '['/tmp/swegemma_sandbox_0743a3ef-fab_l19bdbrj/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0743a3ef-fab, creating venv without pip: Command '['/tmp/swegemma_sandbox_0743a3ef-fab_l19bdbrj/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 3ef702d6-778, creating venv without pip: Command '['/tmp/swegemma_sandbox_3ef702d6-778_fjkiwuhh/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 3ef702d6-778, creating venv without pip: Command '['/tmp/swegemma_sandbox_3ef702d6-778_fjkiwuhh/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b07efdcc-88f, creating venv without pip: Command '['/tmp/swegemma_sandbox_b07efdcc-88f_gbqnqxt6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b07efdcc-88f, creating venv without pip: Command '['/tmp/swegemma_sandbox_b07efdcc-88f_gbqnqxt6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0c0a6e30-ec0, creating venv without pip: Command '['/tmp/swegemma_sandbox_0c0a6e30-ec0_qorhfu3l/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0c0a6e30-ec0, creating venv without pip: Command '['/tmp/swegemma_sandbox_0c0a6e30-ec0_qorhfu3l/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0cc88771-fa6, creating venv without pip: Command '['/tmp/swegemma_sandbox_0cc88771-fa6_u0jt92u8/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0cc88771-fa6, creating venv without pip: Command '['/tmp/swegemma_sandbox_0cc88771-fa6_u0jt92u8/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 685b98cb-b43, creating venv without pip: Command '['/tmp/swegemma_sandbox_685b98cb-b43_wge959ti/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 685b98cb-b43, creating venv without pip: Command '['/tmp/swegemma_sandbox_685b98cb-b43_wge959ti/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e246c676-529, creating venv without pip: Command '['/tmp/swegemma_sandbox_e246c676-529_ihs3gbwi/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e246c676-529, creating venv without pip: Command '['/tmp/swegemma_sandbox_e246c676-529_ihs3gbwi/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b30ce595-95a, creating venv without pip: Command '['/tmp/swegemma_sandbox_b30ce595-95a_thede7xg/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b30ce595-95a, creating venv without pip: Command '['/tmp/swegemma_sandbox_b30ce595-95a_thede7xg/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5faedc22-112, creating venv without pip: Command '['/tmp/swegemma_sandbox_5faedc22-112_slf4o9mm/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5faedc22-112, creating venv without pip: Command '['/tmp/swegemma_sandbox_5faedc22-112_slf4o9mm/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4cfa3610-1ea, creating venv without pip: Command '['/tmp/swegemma_sandbox_4cfa3610-1ea_tv935cbe/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4cfa3610-1ea, creating venv without pip: Command '['/tmp/swegemma_sandbox_4cfa3610-1ea_tv935cbe/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a9be4ba1-462, creating venv without pip: Command '['/tmp/swegemma_sandbox_a9be4ba1-462_ktqv4r37/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a9be4ba1-462, creating venv without pip: Command '['/tmp/swegemma_sandbox_a9be4ba1-462_ktqv4r37/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 157295f7-bbc, creating venv without pip: Command '['/tmp/swegemma_sandbox_157295f7-bbc_smq0ox_4/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 157295f7-bbc, creating venv without pip: Command '['/tmp/swegemma_sandbox_157295f7-bbc_smq0ox_4/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 747dfcff-c77, creating venv without pip: Command '['/tmp/swegemma_sandbox_747dfcff-c77_2orqju5u/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 747dfcff-c77, creating venv without pip: Command '['/tmp/swegemma_sandbox_747dfcff-c77_2orqju5u/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5d4b6f02-1d4, creating venv without pip: Command '['/tmp/swegemma_sandbox_5d4b6f02-1d4_fq7rx4lm/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5d4b6f02-1d4, creating venv without pip: Command '['/tmp/swegemma_sandbox_5d4b6f02-1d4_fq7rx4lm/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox fab6c627-8d1, creating venv without pip: Command '['/tmp/swegemma_sandbox_fab6c627-8d1_tn2yclql/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox fab6c627-8d1, creating venv without pip: Command '['/tmp/swegemma_sandbox_fab6c627-8d1_tn2yclql/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 61da7278-054, creating venv without pip: Command '['/tmp/swegemma_sandbox_61da7278-054_nhz9ovuf/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 61da7278-054, creating venv without pip: Command '['/tmp/swegemma_sandbox_61da7278-054_nhz9ovuf/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0a490172-74e, creating venv without pip: Command '['/tmp/swegemma_sandbox_0a490172-74e_rv5t_zur/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0a490172-74e, creating venv without pip: Command '['/tmp/swegemma_sandbox_0a490172-74e_rv5t_zur/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 7c8a78a3-5f0, creating venv without pip: Command '['/tmp/swegemma_sandbox_7c8a78a3-5f0_1y_floaa/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 7c8a78a3-5f0, creating venv without pip: Command '['/tmp/swegemma_sandbox_7c8a78a3-5f0_1y_floaa/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox bb86b70b-49d, creating venv without pip: Command '['/tmp/swegemma_sandbox_bb86b70b-49d_ln968g7x/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox bb86b70b-49d, creating venv without pip: Command '['/tmp/swegemma_sandbox_bb86b70b-49d_ln968g7x/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 65fb138a-7b0, creating venv without pip: Command '['/tmp/swegemma_sandbox_65fb138a-7b0_fjt6vqz9/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 65fb138a-7b0, creating venv without pip: Command '['/tmp/swegemma_sandbox_65fb138a-7b0_fjt6vqz9/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 61fe03c7-3c6, creating venv without pip: Command '['/tmp/swegemma_sandbox_61fe03c7-3c6_jn_5tdb2/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 61fe03c7-3c6, creating venv without pip: Command '['/tmp/swegemma_sandbox_61fe03c7-3c6_jn_5tdb2/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox fda153e9-b5d, creating venv without pip: Command '['/tmp/swegemma_sandbox_fda153e9-b5d_86msr3vb/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox fda153e9-b5d, creating venv without pip: Command '['/tmp/swegemma_sandbox_fda153e9-b5d_86msr3vb/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 7b5ca96f-756, creating venv without pip: Command '['/tmp/swegemma_sandbox_7b5ca96f-756_00nye8uj/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 7b5ca96f-756, creating venv without pip: Command '['/tmp/swegemma_sandbox_7b5ca96f-756_00nye8uj/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0170214d-f95, creating venv without pip: Command '['/tmp/swegemma_sandbox_0170214d-f95_pyz61c3p/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0170214d-f95, creating venv without pip: Command '['/tmp/swegemma_sandbox_0170214d-f95_pyz61c3p/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4e701a25-7c7, creating venv without pip: Command '['/tmp/swegemma_sandbox_4e701a25-7c7_vjcqj4g2/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4e701a25-7c7, creating venv without pip: Command '['/tmp/swegemma_sandbox_4e701a25-7c7_vjcqj4g2/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 7eb352ec-161, creating venv without pip: Command '['/tmp/swegemma_sandbox_7eb352ec-161_nvqq_7os/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 7eb352ec-161, creating venv without pip: Command '['/tmp/swegemma_sandbox_7eb352ec-161_nvqq_7os/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 6e5514a2-474, creating venv without pip: Command '['/tmp/swegemma_sandbox_6e5514a2-474_zqukvdr6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 6e5514a2-474, creating venv without pip: Command '['/tmp/swegemma_sandbox_6e5514a2-474_zqukvdr6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e9f4f554-224, creating venv without pip: Command '['/tmp/swegemma_sandbox_e9f4f554-224_8fnzl65h/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e9f4f554-224, creating venv without pip: Command '['/tmp/swegemma_sandbox_e9f4f554-224_8fnzl65h/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8e0b4263-3b8, creating venv without pip: Command '['/tmp/swegemma_sandbox_8e0b4263-3b8_ph4aatl0/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8e0b4263-3b8, creating venv without pip: Command '['/tmp/swegemma_sandbox_8e0b4263-3b8_ph4aatl0/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 62d502fd-435, creating venv without pip: Command '['/tmp/swegemma_sandbox_62d502fd-435_dpnp9ref/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 62d502fd-435, creating venv without pip: Command '['/tmp/swegemma_sandbox_62d502fd-435_dpnp9ref/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox bd46c552-3d1, creating venv without pip: Command '['/tmp/swegemma_sandbox_bd46c552-3d1_cte13ode/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox bd46c552-3d1, creating venv without pip: Command '['/tmp/swegemma_sandbox_bd46c552-3d1_cte13ode/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a73a9716-9a5, creating venv without pip: Command '['/tmp/swegemma_sandbox_a73a9716-9a5_xyjw3e_6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a73a9716-9a5, creating venv without pip: Command '['/tmp/swegemma_sandbox_a73a9716-9a5_xyjw3e_6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8991f311-3e7, creating venv without pip: Command '['/tmp/swegemma_sandbox_8991f311-3e7_w8y7yyqh/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8991f311-3e7, creating venv without pip: Command '['/tmp/swegemma_sandbox_8991f311-3e7_w8y7yyqh/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 69196ea2-df6, creating venv without pip: Command '['/tmp/swegemma_sandbox_69196ea2-df6_6sw9jrfg/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 69196ea2-df6, creating venv without pip: Command '['/tmp/swegemma_sandbox_69196ea2-df6_6sw9jrfg/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f5bc73fe-89d, creating venv without pip: Command '['/tmp/swegemma_sandbox_f5bc73fe-89d_wz7_jyeh/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f5bc73fe-89d, creating venv without pip: Command '['/tmp/swegemma_sandbox_f5bc73fe-89d_wz7_jyeh/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5461b3d9-6be, creating venv without pip: Command '['/tmp/swegemma_sandbox_5461b3d9-6be_1gximko3/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5461b3d9-6be, creating venv without pip: Command '['/tmp/swegemma_sandbox_5461b3d9-6be_1gximko3/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f5117edb-214, creating venv without pip: Command '['/tmp/swegemma_sandbox_f5117edb-214_zx5e8uaw/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f5117edb-214, creating venv without pip: Command '['/tmp/swegemma_sandbox_f5117edb-214_zx5e8uaw/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 50e1efb7-f1c, creating venv without pip: Command '['/tmp/swegemma_sandbox_50e1efb7-f1c_h2x8h110/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 50e1efb7-f1c, creating venv without pip: Command '['/tmp/swegemma_sandbox_50e1efb7-f1c_h2x8h110/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4e9a317a-327, creating venv without pip: Command '['/tmp/swegemma_sandbox_4e9a317a-327_sdxykcce/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4e9a317a-327, creating venv without pip: Command '['/tmp/swegemma_sandbox_4e9a317a-327_sdxykcce/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 3c1d34b2-c38, creating venv without pip: Command '['/tmp/swegemma_sandbox_3c1d34b2-c38_e1upviy_/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 3c1d34b2-c38, creating venv without pip: Command '['/tmp/swegemma_sandbox_3c1d34b2-c38_e1upviy_/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 45f80e7c-f91, creating venv without pip: Command '['/tmp/swegemma_sandbox_45f80e7c-f91_xep238ny/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 45f80e7c-f91, creating venv without pip: Command '['/tmp/swegemma_sandbox_45f80e7c-f91_xep238ny/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 236b9028-3e4, creating venv without pip: Command '['/tmp/swegemma_sandbox_236b9028-3e4_w3507o70/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 236b9028-3e4, creating venv without pip: Command '['/tmp/swegemma_sandbox_236b9028-3e4_w3507o70/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e73a2ed1-3fc, creating venv without pip: Command '['/tmp/swegemma_sandbox_e73a2ed1-3fc_ok4r9aqm/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e73a2ed1-3fc, creating venv without pip: Command '['/tmp/swegemma_sandbox_e73a2ed1-3fc_ok4r9aqm/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a4cb3897-0ae, creating venv without pip: Command '['/tmp/swegemma_sandbox_a4cb3897-0ae_sf_xm5t_/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a4cb3897-0ae, creating venv without pip: Command '['/tmp/swegemma_sandbox_a4cb3897-0ae_sf_xm5t_/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 81e192c2-914, creating venv without pip: Command '['/tmp/swegemma_sandbox_81e192c2-914_0zbjdnbr/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 81e192c2-914, creating venv without pip: Command '['/tmp/swegemma_sandbox_81e192c2-914_0zbjdnbr/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2834b65d-357, creating venv without pip: Command '['/tmp/swegemma_sandbox_2834b65d-357_8wdmzykw/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2834b65d-357, creating venv without pip: Command '['/tmp/swegemma_sandbox_2834b65d-357_8wdmzykw/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a694fc22-98a, creating venv without pip: Command '['/tmp/swegemma_sandbox_a694fc22-98a_3o6t87ev/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a694fc22-98a, creating venv without pip: Command '['/tmp/swegemma_sandbox_a694fc22-98a_3o6t87ev/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2726e812-81b, creating venv without pip: Command '['/tmp/swegemma_sandbox_2726e812-81b_w8alge9u/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2726e812-81b, creating venv without pip: Command '['/tmp/swegemma_sandbox_2726e812-81b_w8alge9u/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 9feb50ed-b2f, creating venv without pip: Command '['/tmp/swegemma_sandbox_9feb50ed-b2f_y8gh3r0t/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 9feb50ed-b2f, creating venv without pip: Command '['/tmp/swegemma_sandbox_9feb50ed-b2f_y8gh3r0t/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+ERROR:asyncio:Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7c3a044ed580>
+
+ERROR:asyncio:Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7c3a044ed580>
+ERROR:asyncio:Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7c39f6cd5100>
+
+ERROR:asyncio:Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7c39f6cd5100>
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 65288544-925, creating venv without pip: Command '['/tmp/swegemma_sandbox_65288544-925_xo_jmyed/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 65288544-925, creating venv without pip: Command '['/tmp/swegemma_sandbox_65288544-925_xo_jmyed/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8fb4c758-9ae, creating venv without pip: Command '['/tmp/swegemma_sandbox_8fb4c758-9ae_pun4h2_5/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8fb4c758-9ae, creating venv without pip: Command '['/tmp/swegemma_sandbox_8fb4c758-9ae_pun4h2_5/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c7efea1b-518, creating venv without pip: Command '['/tmp/swegemma_sandbox_c7efea1b-518_octzcemx/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c7efea1b-518, creating venv without pip: Command '['/tmp/swegemma_sandbox_c7efea1b-518_octzcemx/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 421bac70-2cd, creating venv without pip: Command '['/tmp/swegemma_sandbox_421bac70-2cd_hawef101/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 421bac70-2cd, creating venv without pip: Command '['/tmp/swegemma_sandbox_421bac70-2cd_hawef101/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 90ca6dff-e0e, creating venv without pip: Command '['/tmp/swegemma_sandbox_90ca6dff-e0e_hh5xk22a/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 90ca6dff-e0e, creating venv without pip: Command '['/tmp/swegemma_sandbox_90ca6dff-e0e_hh5xk22a/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 67548198-f89, creating venv without pip: Command '['/tmp/swegemma_sandbox_67548198-f89_t53e8han/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 67548198-f89, creating venv without pip: Command '['/tmp/swegemma_sandbox_67548198-f89_t53e8han/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 35e56559-6c6, creating venv without pip: Command '['/tmp/swegemma_sandbox_35e56559-6c6_ec5mqo2s/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 35e56559-6c6, creating venv without pip: Command '['/tmp/swegemma_sandbox_35e56559-6c6_ec5mqo2s/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox cd5f9cd7-2b2, creating venv without pip: Command '['/tmp/swegemma_sandbox_cd5f9cd7-2b2_t6ootb4u/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox cd5f9cd7-2b2, creating venv without pip: Command '['/tmp/swegemma_sandbox_cd5f9cd7-2b2_t6ootb4u/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c3257dd3-f35, creating venv without pip: Command '['/tmp/swegemma_sandbox_c3257dd3-f35_0mr_87tt/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c3257dd3-f35, creating venv without pip: Command '['/tmp/swegemma_sandbox_c3257dd3-f35_0mr_87tt/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c7b54625-b72, creating venv without pip: Command '['/tmp/swegemma_sandbox_c7b54625-b72_qiu11yp6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c7b54625-b72, creating venv without pip: Command '['/tmp/swegemma_sandbox_c7b54625-b72_qiu11yp6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8e205115-d16, creating venv without pip: Command '['/tmp/swegemma_sandbox_8e205115-d16__km3rfpe/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8e205115-d16, creating venv without pip: Command '['/tmp/swegemma_sandbox_8e205115-d16__km3rfpe/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 94360f0e-c07, creating venv without pip: Command '['/tmp/swegemma_sandbox_94360f0e-c07_ic31dkaz/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 94360f0e-c07, creating venv without pip: Command '['/tmp/swegemma_sandbox_94360f0e-c07_ic31dkaz/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.harness.agent_runner:Task rich_3930 agent timed out.
+
+WARNING:swegemma.harness.agent_runner:Task rich_3930 agent timed out.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 78e665ae-5a8, creating venv without pip: Command '['/tmp/swegemma_sandbox_78e665ae-5a8_bxxc7pkx/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 78e665ae-5a8, creating venv without pip: Command '['/tmp/swegemma_sandbox_78e665ae-5a8_bxxc7pkx/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 3dbac73c-d3a, creating venv without pip: Command '['/tmp/swegemma_sandbox_3dbac73c-d3a_6j08d8z6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 3dbac73c-d3a, creating venv without pip: Command '['/tmp/swegemma_sandbox_3dbac73c-d3a_6j08d8z6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox baed0228-4c3, creating venv without pip: Command '['/tmp/swegemma_sandbox_baed0228-4c3_gdu8skmx/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox baed0228-4c3, creating venv without pip: Command '['/tmp/swegemma_sandbox_baed0228-4c3_gdu8skmx/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d91e0376-f9c, creating venv without pip: Command '['/tmp/swegemma_sandbox_d91e0376-f9c_wae2d4ty/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d91e0376-f9c, creating venv without pip: Command '['/tmp/swegemma_sandbox_d91e0376-f9c_wae2d4ty/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5b92d3aa-120, creating venv without pip: Command '['/tmp/swegemma_sandbox_5b92d3aa-120_boev3xup/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5b92d3aa-120, creating venv without pip: Command '['/tmp/swegemma_sandbox_5b92d3aa-120_boev3xup/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c073868a-dbb, creating venv without pip: Command '['/tmp/swegemma_sandbox_c073868a-dbb_ve9z8xtp/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c073868a-dbb, creating venv without pip: Command '['/tmp/swegemma_sandbox_c073868a-dbb_ve9z8xtp/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 74ca128b-ffd, creating venv without pip: Command '['/tmp/swegemma_sandbox_74ca128b-ffd_haywlden/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 74ca128b-ffd, creating venv without pip: Command '['/tmp/swegemma_sandbox_74ca128b-ffd_haywlden/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 73b70150-9e8, creating venv without pip: Command '['/tmp/swegemma_sandbox_73b70150-9e8_mnoo1tid/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 73b70150-9e8, creating venv without pip: Command '['/tmp/swegemma_sandbox_73b70150-9e8_mnoo1tid/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b60c7313-e2b, creating venv without pip: Command '['/tmp/swegemma_sandbox_b60c7313-e2b_803mhfvc/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b60c7313-e2b, creating venv without pip: Command '['/tmp/swegemma_sandbox_b60c7313-e2b_803mhfvc/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d398c51c-4f6, creating venv without pip: Command '['/tmp/swegemma_sandbox_d398c51c-4f6_mpn22wg1/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d398c51c-4f6, creating venv without pip: Command '['/tmp/swegemma_sandbox_d398c51c-4f6_mpn22wg1/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.harness.agent_runner:Task rich_3180 agent timed out.
+
+WARNING:swegemma.harness.agent_runner:Task rich_3180 agent timed out.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 54e6da51-d24, creating venv without pip: Command '['/tmp/swegemma_sandbox_54e6da51-d24_ye7d246u/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 54e6da51-d24, creating venv without pip: Command '['/tmp/swegemma_sandbox_54e6da51-d24_ye7d246u/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0b6ac099-115, creating venv without pip: Command '['/tmp/swegemma_sandbox_0b6ac099-115_4_lw1gyz/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0b6ac099-115, creating venv without pip: Command '['/tmp/swegemma_sandbox_0b6ac099-115_4_lw1gyz/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 08b62e77-c8a, creating venv without pip: Command '['/tmp/swegemma_sandbox_08b62e77-c8a_eh8j1np8/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 08b62e77-c8a, creating venv without pip: Command '['/tmp/swegemma_sandbox_08b62e77-c8a_eh8j1np8/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 541af8e3-043, creating venv without pip: Command '['/tmp/swegemma_sandbox_541af8e3-043_r64vun3e/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 541af8e3-043, creating venv without pip: Command '['/tmp/swegemma_sandbox_541af8e3-043_r64vun3e/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b756e848-d81, creating venv without pip: Command '['/tmp/swegemma_sandbox_b756e848-d81_stvaznzf/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b756e848-d81, creating venv without pip: Command '['/tmp/swegemma_sandbox_b756e848-d81_stvaznzf/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 835da922-b4c, creating venv without pip: Command '['/tmp/swegemma_sandbox_835da922-b4c_rrcaru0r/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 835da922-b4c, creating venv without pip: Command '['/tmp/swegemma_sandbox_835da922-b4c_rrcaru0r/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8c835aa1-246, creating venv without pip: Command '['/tmp/swegemma_sandbox_8c835aa1-246_v9gl8qti/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8c835aa1-246, creating venv without pip: Command '['/tmp/swegemma_sandbox_8c835aa1-246_v9gl8qti/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b55790cd-b07, creating venv without pip: Command '['/tmp/swegemma_sandbox_b55790cd-b07_a48wzhnn/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b55790cd-b07, creating venv without pip: Command '['/tmp/swegemma_sandbox_b55790cd-b07_a48wzhnn/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox cf8c7368-abb, creating venv without pip: Command '['/tmp/swegemma_sandbox_cf8c7368-abb_3e997cpi/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox cf8c7368-abb, creating venv without pip: Command '['/tmp/swegemma_sandbox_cf8c7368-abb_3e997cpi/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox dacc3fc0-e49, creating venv without pip: Command '['/tmp/swegemma_sandbox_dacc3fc0-e49_fwokzsuz/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox dacc3fc0-e49, creating venv without pip: Command '['/tmp/swegemma_sandbox_dacc3fc0-e49_fwokzsuz/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2a501176-f31, creating venv without pip: Command '['/tmp/swegemma_sandbox_2a501176-f31_fecsjc8b/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2a501176-f31, creating venv without pip: Command '['/tmp/swegemma_sandbox_2a501176-f31_fecsjc8b/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 84c637e6-730, creating venv without pip: Command '['/tmp/swegemma_sandbox_84c637e6-730_o1kcvsmc/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 84c637e6-730, creating venv without pip: Command '['/tmp/swegemma_sandbox_84c637e6-730_o1kcvsmc/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 68b9c1b9-f52, creating venv without pip: Command '['/tmp/swegemma_sandbox_68b9c1b9-f52_7bde8u68/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 68b9c1b9-f52, creating venv without pip: Command '['/tmp/swegemma_sandbox_68b9c1b9-f52_7bde8u68/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 733b9646-948, creating venv without pip: Command '['/tmp/swegemma_sandbox_733b9646-948__l4ob6wx/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 733b9646-948, creating venv without pip: Command '['/tmp/swegemma_sandbox_733b9646-948__l4ob6wx/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0f9561a5-f9c, creating venv without pip: Command '['/tmp/swegemma_sandbox_0f9561a5-f9c_q5fjvxhb/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0f9561a5-f9c, creating venv without pip: Command '['/tmp/swegemma_sandbox_0f9561a5-f9c_q5fjvxhb/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0a27ac18-2cd, creating venv without pip: Command '['/tmp/swegemma_sandbox_0a27ac18-2cd_4j1wxw1u/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0a27ac18-2cd, creating venv without pip: Command '['/tmp/swegemma_sandbox_0a27ac18-2cd_4j1wxw1u/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 3151d868-823, creating venv without pip: Command '['/tmp/swegemma_sandbox_3151d868-823_0fihty7y/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 3151d868-823, creating venv without pip: Command '['/tmp/swegemma_sandbox_3151d868-823_0fihty7y/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d7632048-8df, creating venv without pip: Command '['/tmp/swegemma_sandbox_d7632048-8df_vsxn3keu/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d7632048-8df, creating venv without pip: Command '['/tmp/swegemma_sandbox_d7632048-8df_vsxn3keu/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.harness.agent_runner:Task rich_3521 agent timed out.
+
+WARNING:swegemma.harness.agent_runner:Task rich_3521 agent timed out.
+WARNING:swegemma.harness.agent_runner:Task rich_3521 completed without explicit submit_patch call and no working tree modifications.
+
+WARNING:swegemma.harness.agent_runner:Task rich_3521 completed without explicit submit_patch call and no working tree modifications.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a3f52660-814, creating venv without pip: Command '['/tmp/swegemma_sandbox_a3f52660-814_eusal3qh/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a3f52660-814, creating venv without pip: Command '['/tmp/swegemma_sandbox_a3f52660-814_eusal3qh/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.harness.agent_runner:Task rich_3506 agent timed out.
+
+WARNING:swegemma.harness.agent_runner:Task rich_3506 agent timed out.
+WARNING:swegemma.harness.agent_runner:Task rich_3506 completed without explicit submit_patch call and no working tree modifications.
+
+WARNING:swegemma.harness.agent_runner:Task rich_3506 completed without explicit submit_patch call and no working tree modifications.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ff3a6ad7-e14, creating venv without pip: Command '['/tmp/swegemma_sandbox_ff3a6ad7-e14_a83qnq4b/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ff3a6ad7-e14, creating venv without pip: Command '['/tmp/swegemma_sandbox_ff3a6ad7-e14_a83qnq4b/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 697917b1-d8f, creating venv without pip: Command '['/tmp/swegemma_sandbox_697917b1-d8f_duom723d/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 697917b1-d8f, creating venv without pip: Command '['/tmp/swegemma_sandbox_697917b1-d8f_duom723d/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 6582dd0a-b5d, creating venv without pip: Command '['/tmp/swegemma_sandbox_6582dd0a-b5d_39cyjjji/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 6582dd0a-b5d, creating venv without pip: Command '['/tmp/swegemma_sandbox_6582dd0a-b5d_39cyjjji/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 05fc7e77-d06, creating venv without pip: Command '['/tmp/swegemma_sandbox_05fc7e77-d06_rlzmiewd/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 05fc7e77-d06, creating venv without pip: Command '['/tmp/swegemma_sandbox_05fc7e77-d06_rlzmiewd/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ab9844bd-5e2, creating venv without pip: Command '['/tmp/swegemma_sandbox_ab9844bd-5e2_o8v1ax6k/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ab9844bd-5e2, creating venv without pip: Command '['/tmp/swegemma_sandbox_ab9844bd-5e2_o8v1ax6k/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f7f89d6f-b74, creating venv without pip: Command '['/tmp/swegemma_sandbox_f7f89d6f-b74_hdxscpu6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f7f89d6f-b74, creating venv without pip: Command '['/tmp/swegemma_sandbox_f7f89d6f-b74_hdxscpu6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox dfb5e146-3da, creating venv without pip: Command '['/tmp/swegemma_sandbox_dfb5e146-3da_1jj5y7mf/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox dfb5e146-3da, creating venv without pip: Command '['/tmp/swegemma_sandbox_dfb5e146-3da_1jj5y7mf/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d8d71d5b-25d, creating venv without pip: Command '['/tmp/swegemma_sandbox_d8d71d5b-25d_rfdvw7dj/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d8d71d5b-25d, creating venv without pip: Command '['/tmp/swegemma_sandbox_d8d71d5b-25d_rfdvw7dj/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 7665ffe0-f2d, creating venv without pip: Command '['/tmp/swegemma_sandbox_7665ffe0-f2d_frey2dmg/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 7665ffe0-f2d, creating venv without pip: Command '['/tmp/swegemma_sandbox_7665ffe0-f2d_frey2dmg/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a13969c0-192, creating venv without pip: Command '['/tmp/swegemma_sandbox_a13969c0-192_teijeeq4/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a13969c0-192, creating venv without pip: Command '['/tmp/swegemma_sandbox_a13969c0-192_teijeeq4/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2153af69-3e0, creating venv without pip: Command '['/tmp/swegemma_sandbox_2153af69-3e0_vujgn3fy/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2153af69-3e0, creating venv without pip: Command '['/tmp/swegemma_sandbox_2153af69-3e0_vujgn3fy/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 22231b65-082, creating venv without pip: Command '['/tmp/swegemma_sandbox_22231b65-082_l_19xt3h/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 22231b65-082, creating venv without pip: Command '['/tmp/swegemma_sandbox_22231b65-082_l_19xt3h/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b62a28b0-88d, creating venv without pip: Command '['/tmp/swegemma_sandbox_b62a28b0-88d_wqlzkb_s/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b62a28b0-88d, creating venv without pip: Command '['/tmp/swegemma_sandbox_b62a28b0-88d_wqlzkb_s/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e01f2301-b3b, creating venv without pip: Command '['/tmp/swegemma_sandbox_e01f2301-b3b_v16e0eti/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e01f2301-b3b, creating venv without pip: Command '['/tmp/swegemma_sandbox_e01f2301-b3b_v16e0eti/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 75b3aba6-a91, creating venv without pip: Command '['/tmp/swegemma_sandbox_75b3aba6-a91_ld601tsa/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 75b3aba6-a91, creating venv without pip: Command '['/tmp/swegemma_sandbox_75b3aba6-a91_ld601tsa/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8fe420da-eea, creating venv without pip: Command '['/tmp/swegemma_sandbox_8fe420da-eea_jxboppok/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8fe420da-eea, creating venv without pip: Command '['/tmp/swegemma_sandbox_8fe420da-eea_jxboppok/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2044de56-f86, creating venv without pip: Command '['/tmp/swegemma_sandbox_2044de56-f86_ilnex1w2/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2044de56-f86, creating venv without pip: Command '['/tmp/swegemma_sandbox_2044de56-f86_ilnex1w2/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4ce18c8a-296, creating venv without pip: Command '['/tmp/swegemma_sandbox_4ce18c8a-296_laeojgep/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4ce18c8a-296, creating venv without pip: Command '['/tmp/swegemma_sandbox_4ce18c8a-296_laeojgep/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox cd502405-f71, creating venv without pip: Command '['/tmp/swegemma_sandbox_cd502405-f71_3q7nup85/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox cd502405-f71, creating venv without pip: Command '['/tmp/swegemma_sandbox_cd502405-f71_3q7nup85/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.harness.agent_runner:Task rich_3105 agent timed out.
+
+WARNING:swegemma.harness.agent_runner:Task rich_3105 agent timed out.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ba36eb09-fc6, creating venv without pip: Command '['/tmp/swegemma_sandbox_ba36eb09-fc6_7gi4gv3a/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ba36eb09-fc6, creating venv without pip: Command '['/tmp/swegemma_sandbox_ba36eb09-fc6_7gi4gv3a/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8b9da953-fff, creating venv without pip: Command '['/tmp/swegemma_sandbox_8b9da953-fff_k2jh3_2y/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8b9da953-fff, creating venv without pip: Command '['/tmp/swegemma_sandbox_8b9da953-fff_k2jh3_2y/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4af475c5-b55, creating venv without pip: Command '['/tmp/swegemma_sandbox_4af475c5-b55_82otjfg8/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4af475c5-b55, creating venv without pip: Command '['/tmp/swegemma_sandbox_4af475c5-b55_82otjfg8/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox fa709101-740, creating venv without pip: Command '['/tmp/swegemma_sandbox_fa709101-740_4snvb49c/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox fa709101-740, creating venv without pip: Command '['/tmp/swegemma_sandbox_fa709101-740_4snvb49c/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox fa564694-d78, creating venv without pip: Command '['/tmp/swegemma_sandbox_fa564694-d78_u78m9gem/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox fa564694-d78, creating venv without pip: Command '['/tmp/swegemma_sandbox_fa564694-d78_u78m9gem/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox adc0f859-085, creating venv without pip: Command '['/tmp/swegemma_sandbox_adc0f859-085_8p0pughm/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox adc0f859-085, creating venv without pip: Command '['/tmp/swegemma_sandbox_adc0f859-085_8p0pughm/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 656d8c57-be6, creating venv without pip: Command '['/tmp/swegemma_sandbox_656d8c57-be6_0zzj3dfc/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 656d8c57-be6, creating venv without pip: Command '['/tmp/swegemma_sandbox_656d8c57-be6_0zzj3dfc/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox acf0c575-7f2, creating venv without pip: Command '['/tmp/swegemma_sandbox_acf0c575-7f2_kjnvzrab/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox acf0c575-7f2, creating venv without pip: Command '['/tmp/swegemma_sandbox_acf0c575-7f2_kjnvzrab/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 1b3062d7-9ee, creating venv without pip: Command '['/tmp/swegemma_sandbox_1b3062d7-9ee_r1p77cjf/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 1b3062d7-9ee, creating venv without pip: Command '['/tmp/swegemma_sandbox_1b3062d7-9ee_r1p77cjf/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5e5d26e6-9c7, creating venv without pip: Command '['/tmp/swegemma_sandbox_5e5d26e6-9c7_wtr13oqi/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5e5d26e6-9c7, creating venv without pip: Command '['/tmp/swegemma_sandbox_5e5d26e6-9c7_wtr13oqi/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox bf42bc51-cf8, creating venv without pip: Command '['/tmp/swegemma_sandbox_bf42bc51-cf8_lna0ctkl/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox bf42bc51-cf8, creating venv without pip: Command '['/tmp/swegemma_sandbox_bf42bc51-cf8_lna0ctkl/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+16:59:01 RUN_DONE nb5_ctrl_full: resolved 30/71 in 309 min
+16:59:01 $ cd /kaggle/working/results && tar -czf /kaggle/working/nb5_ctrl_full.tgz nb5_ctrl_full
+16:59:01 RUN nb5_contract_full: bundle=nb5_contract eval={'timeout_seconds': 240, 'max_tool_calls': 28, 'max_time_minutes': 8, 'max_turns': 80} split=ids:fastapi_11194,fastapi_13537,fastapi_13920,fastapi_14258,fastapi_14301,fastapi_14306,fastapi_14372,fastapi_14419,fastapi_14448,fastapi_14458,fastapi_14463,fastapi_14479,fastapi_14487,fastapi_14492,fastapi_14616,fastapi_14786,fastapi_14794,fastapi_14873,fastapi_14986,fastapi_15280,fastapi_15588,fastapi_15589,fastapi_15661,fastapi_15800,fastapi_5077,fastapi_5624,fastapi_9425,fastapi_9555,fastapi_9753,rich_2725,rich_2943,rich_3006,rich_3043,rich_3052,rich_3061,rich_3063,rich_3067,rich_3105,rich_3180,rich_3278,rich_3454,rich_3468,rich_3470,rich_3471,rich_3472,rich_3480,rich_3506,rich_3518,rich_3521,rich_3535,rich_3675,rich_3676,rich_3718,rich_3772,rich_3777,rich_3782,rich_3882,rich_3894,rich_3905,rich_3930,rich_3934,rich_3935,rich_3938,rich_3942,rich_3944,rich_3953,rich_4006,rich_4075,rich_4076,rich_4077,rich_4079 tasks=71
+/tmp/ipykernel_65/3742336159.py:426: UserWarning: [EXPERIMENTAL] EventsCompactionConfig: This feature is experimental and may change or be removed in future versions without notice. It may introduce breaking changes at any time.
+  events_compaction_config=EventsCompactionConfig(compaction_interval=5, overlap_size=2,  # scorer values
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c4a8fd00-737, creating venv without pip: Command '['/tmp/swegemma_sandbox_c4a8fd00-737_rdsde0wo/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+/tmp/ipykernel_65/3742336159.py:426: UserWarning: [EXPERIMENTAL] EventsCompactionConfig: This feature is experimental and may change or be removed in future versions without notice. It may introduce breaking changes at any time.
+  events_compaction_config=EventsCompactionConfig(compaction_interval=5, overlap_size=2,  # scorer values
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c4a8fd00-737, creating venv without pip: Command '['/tmp/swegemma_sandbox_c4a8fd00-737_rdsde0wo/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 3b91a76b-d21, creating venv without pip: Command '['/tmp/swegemma_sandbox_3b91a76b-d21_dw9m1oeu/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 3b91a76b-d21, creating venv without pip: Command '['/tmp/swegemma_sandbox_3b91a76b-d21_dw9m1oeu/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox efeb17a3-4ab, creating venv without pip: Command '['/tmp/swegemma_sandbox_efeb17a3-4ab_u7ifffbv/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox efeb17a3-4ab, creating venv without pip: Command '['/tmp/swegemma_sandbox_efeb17a3-4ab_u7ifffbv/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 31d426f9-fbb, creating venv without pip: Command '['/tmp/swegemma_sandbox_31d426f9-fbb_o84admxl/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 31d426f9-fbb, creating venv without pip: Command '['/tmp/swegemma_sandbox_31d426f9-fbb_o84admxl/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c7480d14-04d, creating venv without pip: Command '['/tmp/swegemma_sandbox_c7480d14-04d_032stl1o/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c7480d14-04d, creating venv without pip: Command '['/tmp/swegemma_sandbox_c7480d14-04d_032stl1o/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2127d491-9ce, creating venv without pip: Command '['/tmp/swegemma_sandbox_2127d491-9ce_hptgl0ac/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2127d491-9ce, creating venv without pip: Command '['/tmp/swegemma_sandbox_2127d491-9ce_hptgl0ac/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2accadc8-cde, creating venv without pip: Command '['/tmp/swegemma_sandbox_2accadc8-cde_qxw4bqby/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2accadc8-cde, creating venv without pip: Command '['/tmp/swegemma_sandbox_2accadc8-cde_qxw4bqby/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.harness.agent_runner:Task fastapi_15280 agent exceeded turns budget.
+
+WARNING:swegemma.harness.agent_runner:Task fastapi_15280 agent exceeded turns budget.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f35b253f-646, creating venv without pip: Command '['/tmp/swegemma_sandbox_f35b253f-646_u_tfi6px/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f35b253f-646, creating venv without pip: Command '['/tmp/swegemma_sandbox_f35b253f-646_u_tfi6px/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d3a0ab19-3fb, creating venv without pip: Command '['/tmp/swegemma_sandbox_d3a0ab19-3fb_xd98oa7_/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d3a0ab19-3fb, creating venv without pip: Command '['/tmp/swegemma_sandbox_d3a0ab19-3fb_xd98oa7_/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 19e36566-d97, creating venv without pip: Command '['/tmp/swegemma_sandbox_19e36566-d97_vd857lgk/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 19e36566-d97, creating venv without pip: Command '['/tmp/swegemma_sandbox_19e36566-d97_vd857lgk/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4de11ee7-a9b, creating venv without pip: Command '['/tmp/swegemma_sandbox_4de11ee7-a9b_nsuux_n6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4de11ee7-a9b, creating venv without pip: Command '['/tmp/swegemma_sandbox_4de11ee7-a9b_nsuux_n6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 925c1a52-aa1, creating venv without pip: Command '['/tmp/swegemma_sandbox_925c1a52-aa1_ylu9m3zz/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 925c1a52-aa1, creating venv without pip: Command '['/tmp/swegemma_sandbox_925c1a52-aa1_ylu9m3zz/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 59bd0d53-9b3, creating venv without pip: Command '['/tmp/swegemma_sandbox_59bd0d53-9b3__xp9dui0/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 59bd0d53-9b3, creating venv without pip: Command '['/tmp/swegemma_sandbox_59bd0d53-9b3__xp9dui0/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox cdafeaa4-68f, creating venv without pip: Command '['/tmp/swegemma_sandbox_cdafeaa4-68f_d4kk1_iv/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox cdafeaa4-68f, creating venv without pip: Command '['/tmp/swegemma_sandbox_cdafeaa4-68f_d4kk1_iv/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 6d408221-f18, creating venv without pip: Command '['/tmp/swegemma_sandbox_6d408221-f18_upwh4s36/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 6d408221-f18, creating venv without pip: Command '['/tmp/swegemma_sandbox_6d408221-f18_upwh4s36/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5320f96f-fab, creating venv without pip: Command '['/tmp/swegemma_sandbox_5320f96f-fab_k5hgp2c4/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5320f96f-fab, creating venv without pip: Command '['/tmp/swegemma_sandbox_5320f96f-fab_k5hgp2c4/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c74ea606-61d, creating venv without pip: Command '['/tmp/swegemma_sandbox_c74ea606-61d_c6zqg2_i/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c74ea606-61d, creating venv without pip: Command '['/tmp/swegemma_sandbox_c74ea606-61d_c6zqg2_i/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e0aad371-d01, creating venv without pip: Command '['/tmp/swegemma_sandbox_e0aad371-d01_rtei5u10/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e0aad371-d01, creating venv without pip: Command '['/tmp/swegemma_sandbox_e0aad371-d01_rtei5u10/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.harness.agent_runner:Task rich_4006 agent timed out.
+
+WARNING:swegemma.harness.agent_runner:Task rich_4006 agent timed out.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox cbe86131-957, creating venv without pip: Command '['/tmp/swegemma_sandbox_cbe86131-957_ces91ymc/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox cbe86131-957, creating venv without pip: Command '['/tmp/swegemma_sandbox_cbe86131-957_ces91ymc/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c9601d6d-984, creating venv without pip: Command '['/tmp/swegemma_sandbox_c9601d6d-984_g5ygdgsq/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c9601d6d-984, creating venv without pip: Command '['/tmp/swegemma_sandbox_c9601d6d-984_g5ygdgsq/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 31f24d4b-1d9, creating venv without pip: Command '['/tmp/swegemma_sandbox_31f24d4b-1d9_59r3vlp3/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 31f24d4b-1d9, creating venv without pip: Command '['/tmp/swegemma_sandbox_31f24d4b-1d9_59r3vlp3/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 683f0986-6d3, creating venv without pip: Command '['/tmp/swegemma_sandbox_683f0986-6d3_tev_omdc/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 683f0986-6d3, creating venv without pip: Command '['/tmp/swegemma_sandbox_683f0986-6d3_tev_omdc/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 80f8fdf6-f25, creating venv without pip: Command '['/tmp/swegemma_sandbox_80f8fdf6-f25_ng7qy1fx/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 80f8fdf6-f25, creating venv without pip: Command '['/tmp/swegemma_sandbox_80f8fdf6-f25_ng7qy1fx/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 25873dc9-6a4, creating venv without pip: Command '['/tmp/swegemma_sandbox_25873dc9-6a4_pq77_7kb/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 25873dc9-6a4, creating venv without pip: Command '['/tmp/swegemma_sandbox_25873dc9-6a4_pq77_7kb/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 76cf8e7a-aa0, creating venv without pip: Command '['/tmp/swegemma_sandbox_76cf8e7a-aa0_6giv01aa/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 76cf8e7a-aa0, creating venv without pip: Command '['/tmp/swegemma_sandbox_76cf8e7a-aa0_6giv01aa/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 55256259-14f, creating venv without pip: Command '['/tmp/swegemma_sandbox_55256259-14f_erkfzo06/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 55256259-14f, creating venv without pip: Command '['/tmp/swegemma_sandbox_55256259-14f_erkfzo06/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8b4abab6-0cc, creating venv without pip: Command '['/tmp/swegemma_sandbox_8b4abab6-0cc_m_cd23ry/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8b4abab6-0cc, creating venv without pip: Command '['/tmp/swegemma_sandbox_8b4abab6-0cc_m_cd23ry/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 95142e01-760, creating venv without pip: Command '['/tmp/swegemma_sandbox_95142e01-760_7yamiqeh/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 95142e01-760, creating venv without pip: Command '['/tmp/swegemma_sandbox_95142e01-760_7yamiqeh/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox fafac869-98e, creating venv without pip: Command '['/tmp/swegemma_sandbox_fafac869-98e_vr6m1c8m/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox fafac869-98e, creating venv without pip: Command '['/tmp/swegemma_sandbox_fafac869-98e_vr6m1c8m/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox fb4e878c-f54, creating venv without pip: Command '['/tmp/swegemma_sandbox_fb4e878c-f54_2txs9nzp/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox fb4e878c-f54, creating venv without pip: Command '['/tmp/swegemma_sandbox_fb4e878c-f54_2txs9nzp/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4bd61440-586, creating venv without pip: Command '['/tmp/swegemma_sandbox_4bd61440-586_symap7y0/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4bd61440-586, creating venv without pip: Command '['/tmp/swegemma_sandbox_4bd61440-586_symap7y0/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 803fc98b-2ca, creating venv without pip: Command '['/tmp/swegemma_sandbox_803fc98b-2ca_9lycjimo/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 803fc98b-2ca, creating venv without pip: Command '['/tmp/swegemma_sandbox_803fc98b-2ca_9lycjimo/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a50fd014-9dd, creating venv without pip: Command '['/tmp/swegemma_sandbox_a50fd014-9dd_vndisziq/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a50fd014-9dd, creating venv without pip: Command '['/tmp/swegemma_sandbox_a50fd014-9dd_vndisziq/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox df40c2f1-2bc, creating venv without pip: Command '['/tmp/swegemma_sandbox_df40c2f1-2bc__m6fn9yf/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox df40c2f1-2bc, creating venv without pip: Command '['/tmp/swegemma_sandbox_df40c2f1-2bc__m6fn9yf/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f9a6e6aa-c9f, creating venv without pip: Command '['/tmp/swegemma_sandbox_f9a6e6aa-c9f_qp4iku9y/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f9a6e6aa-c9f, creating venv without pip: Command '['/tmp/swegemma_sandbox_f9a6e6aa-c9f_qp4iku9y/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b96b8093-b02, creating venv without pip: Command '['/tmp/swegemma_sandbox_b96b8093-b02_4pq8zgo5/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b96b8093-b02, creating venv without pip: Command '['/tmp/swegemma_sandbox_b96b8093-b02_4pq8zgo5/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 1e7544bd-d72, creating venv without pip: Command '['/tmp/swegemma_sandbox_1e7544bd-d72_w15frwps/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 1e7544bd-d72, creating venv without pip: Command '['/tmp/swegemma_sandbox_1e7544bd-d72_w15frwps/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e0d6f909-adb, creating venv without pip: Command '['/tmp/swegemma_sandbox_e0d6f909-adb_0ca4yl_a/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e0d6f909-adb, creating venv without pip: Command '['/tmp/swegemma_sandbox_e0d6f909-adb_0ca4yl_a/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c17964bc-473, creating venv without pip: Command '['/tmp/swegemma_sandbox_c17964bc-473_dla6932v/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c17964bc-473, creating venv without pip: Command '['/tmp/swegemma_sandbox_c17964bc-473_dla6932v/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e4149ff1-cb7, creating venv without pip: Command '['/tmp/swegemma_sandbox_e4149ff1-cb7_jwyme2yp/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e4149ff1-cb7, creating venv without pip: Command '['/tmp/swegemma_sandbox_e4149ff1-cb7_jwyme2yp/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox cf31b2bb-d01, creating venv without pip: Command '['/tmp/swegemma_sandbox_cf31b2bb-d01_h0_u33qz/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox cf31b2bb-d01, creating venv without pip: Command '['/tmp/swegemma_sandbox_cf31b2bb-d01_h0_u33qz/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 9fdf55c2-179, creating venv without pip: Command '['/tmp/swegemma_sandbox_9fdf55c2-179_lk2khpdt/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 9fdf55c2-179, creating venv without pip: Command '['/tmp/swegemma_sandbox_9fdf55c2-179_lk2khpdt/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0f25df69-e8b, creating venv without pip: Command '['/tmp/swegemma_sandbox_0f25df69-e8b_7w5sfvb7/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0f25df69-e8b, creating venv without pip: Command '['/tmp/swegemma_sandbox_0f25df69-e8b_7w5sfvb7/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b15541f6-bb9, creating venv without pip: Command '['/tmp/swegemma_sandbox_b15541f6-bb9_4eoftevm/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b15541f6-bb9, creating venv without pip: Command '['/tmp/swegemma_sandbox_b15541f6-bb9_4eoftevm/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a6e460ed-2f2, creating venv without pip: Command '['/tmp/swegemma_sandbox_a6e460ed-2f2_cnlyzf6x/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a6e460ed-2f2, creating venv without pip: Command '['/tmp/swegemma_sandbox_a6e460ed-2f2_cnlyzf6x/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 44b1a7ab-9e8, creating venv without pip: Command '['/tmp/swegemma_sandbox_44b1a7ab-9e8_8p3cj1k6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 44b1a7ab-9e8, creating venv without pip: Command '['/tmp/swegemma_sandbox_44b1a7ab-9e8_8p3cj1k6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 13d2cbe0-b43, creating venv without pip: Command '['/tmp/swegemma_sandbox_13d2cbe0-b43_vscvhh5u/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 13d2cbe0-b43, creating venv without pip: Command '['/tmp/swegemma_sandbox_13d2cbe0-b43_vscvhh5u/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 872eb0d9-263, creating venv without pip: Command '['/tmp/swegemma_sandbox_872eb0d9-263_vn5dsijs/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 872eb0d9-263, creating venv without pip: Command '['/tmp/swegemma_sandbox_872eb0d9-263_vn5dsijs/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 7baedf7a-7b1, creating venv without pip: Command '['/tmp/swegemma_sandbox_7baedf7a-7b1_strhrofi/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 7baedf7a-7b1, creating venv without pip: Command '['/tmp/swegemma_sandbox_7baedf7a-7b1_strhrofi/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a5136531-722, creating venv without pip: Command '['/tmp/swegemma_sandbox_a5136531-722_pqlwvi6q/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a5136531-722, creating venv without pip: Command '['/tmp/swegemma_sandbox_a5136531-722_pqlwvi6q/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 57b16bb6-a0e, creating venv without pip: Command '['/tmp/swegemma_sandbox_57b16bb6-a0e_qtejgi9z/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 57b16bb6-a0e, creating venv without pip: Command '['/tmp/swegemma_sandbox_57b16bb6-a0e_qtejgi9z/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e3089390-511, creating venv without pip: Command '['/tmp/swegemma_sandbox_e3089390-511_66d6q2kk/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e3089390-511, creating venv without pip: Command '['/tmp/swegemma_sandbox_e3089390-511_66d6q2kk/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4ef7ac01-d66, creating venv without pip: Command '['/tmp/swegemma_sandbox_4ef7ac01-d66_abzrpl9q/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4ef7ac01-d66, creating venv without pip: Command '['/tmp/swegemma_sandbox_4ef7ac01-d66_abzrpl9q/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ed0714a0-c12, creating venv without pip: Command '['/tmp/swegemma_sandbox_ed0714a0-c12_x22v6vn_/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ed0714a0-c12, creating venv without pip: Command '['/tmp/swegemma_sandbox_ed0714a0-c12_x22v6vn_/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.harness.agent_runner:Task fastapi_14419 agent timed out.
+
+WARNING:swegemma.harness.agent_runner:Task fastapi_14419 agent timed out.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 00573c2b-e49, creating venv without pip: Command '['/tmp/swegemma_sandbox_00573c2b-e49_j4ulbdga/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 00573c2b-e49, creating venv without pip: Command '['/tmp/swegemma_sandbox_00573c2b-e49_j4ulbdga/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 435ac39c-d3d, creating venv without pip: Command '['/tmp/swegemma_sandbox_435ac39c-d3d_43ztn02b/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 435ac39c-d3d, creating venv without pip: Command '['/tmp/swegemma_sandbox_435ac39c-d3d_43ztn02b/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d93283ab-2e8, creating venv without pip: Command '['/tmp/swegemma_sandbox_d93283ab-2e8_ps4k7cnq/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d93283ab-2e8, creating venv without pip: Command '['/tmp/swegemma_sandbox_d93283ab-2e8_ps4k7cnq/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 93944f64-ec6, creating venv without pip: Command '['/tmp/swegemma_sandbox_93944f64-ec6_posw9wcx/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 93944f64-ec6, creating venv without pip: Command '['/tmp/swegemma_sandbox_93944f64-ec6_posw9wcx/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a4cb60c3-a72, creating venv without pip: Command '['/tmp/swegemma_sandbox_a4cb60c3-a72_9jihsrox/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a4cb60c3-a72, creating venv without pip: Command '['/tmp/swegemma_sandbox_a4cb60c3-a72_9jihsrox/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 55a10db3-315, creating venv without pip: Command '['/tmp/swegemma_sandbox_55a10db3-315_n20wdhhu/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 55a10db3-315, creating venv without pip: Command '['/tmp/swegemma_sandbox_55a10db3-315_n20wdhhu/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8d111245-9ce, creating venv without pip: Command '['/tmp/swegemma_sandbox_8d111245-9ce_gvuc1j69/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8d111245-9ce, creating venv without pip: Command '['/tmp/swegemma_sandbox_8d111245-9ce_gvuc1j69/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 415a9a0c-573, creating venv without pip: Command '['/tmp/swegemma_sandbox_415a9a0c-573_q6enoyo7/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 415a9a0c-573, creating venv without pip: Command '['/tmp/swegemma_sandbox_415a9a0c-573_q6enoyo7/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8c329050-34f, creating venv without pip: Command '['/tmp/swegemma_sandbox_8c329050-34f_um33v1o4/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8c329050-34f, creating venv without pip: Command '['/tmp/swegemma_sandbox_8c329050-34f_um33v1o4/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 6d33e023-fb5, creating venv without pip: Command '['/tmp/swegemma_sandbox_6d33e023-fb5_f26uf1cv/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 6d33e023-fb5, creating venv without pip: Command '['/tmp/swegemma_sandbox_6d33e023-fb5_f26uf1cv/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 9d443551-e65, creating venv without pip: Command '['/tmp/swegemma_sandbox_9d443551-e65_1dk4hf8e/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 9d443551-e65, creating venv without pip: Command '['/tmp/swegemma_sandbox_9d443551-e65_1dk4hf8e/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox df4a17d5-363, creating venv without pip: Command '['/tmp/swegemma_sandbox_df4a17d5-363_o_bqsifz/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox df4a17d5-363, creating venv without pip: Command '['/tmp/swegemma_sandbox_df4a17d5-363_o_bqsifz/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 438aeda2-24b, creating venv without pip: Command '['/tmp/swegemma_sandbox_438aeda2-24b_c3kw938g/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 438aeda2-24b, creating venv without pip: Command '['/tmp/swegemma_sandbox_438aeda2-24b_c3kw938g/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d33623d9-06c, creating venv without pip: Command '['/tmp/swegemma_sandbox_d33623d9-06c_61cj8ifl/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d33623d9-06c, creating venv without pip: Command '['/tmp/swegemma_sandbox_d33623d9-06c_61cj8ifl/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 07b2c883-a59, creating venv without pip: Command '['/tmp/swegemma_sandbox_07b2c883-a59__m4xd4tq/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 07b2c883-a59, creating venv without pip: Command '['/tmp/swegemma_sandbox_07b2c883-a59__m4xd4tq/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c5f46a2e-71d, creating venv without pip: Command '['/tmp/swegemma_sandbox_c5f46a2e-71d_4atzuggw/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c5f46a2e-71d, creating venv without pip: Command '['/tmp/swegemma_sandbox_c5f46a2e-71d_4atzuggw/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 6008b4c9-d6c, creating venv without pip: Command '['/tmp/swegemma_sandbox_6008b4c9-d6c_xu_ghifz/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 6008b4c9-d6c, creating venv without pip: Command '['/tmp/swegemma_sandbox_6008b4c9-d6c_xu_ghifz/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0684a5a2-9e2, creating venv without pip: Command '['/tmp/swegemma_sandbox_0684a5a2-9e2_mzezoo__/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0684a5a2-9e2, creating venv without pip: Command '['/tmp/swegemma_sandbox_0684a5a2-9e2_mzezoo__/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8404d13f-f0c, creating venv without pip: Command '['/tmp/swegemma_sandbox_8404d13f-f0c_lfdo57ys/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8404d13f-f0c, creating venv without pip: Command '['/tmp/swegemma_sandbox_8404d13f-f0c_lfdo57ys/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox fe99f453-520, creating venv without pip: Command '['/tmp/swegemma_sandbox_fe99f453-520_foc1htwq/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox fe99f453-520, creating venv without pip: Command '['/tmp/swegemma_sandbox_fe99f453-520_foc1htwq/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 784de7c9-132, creating venv without pip: Command '['/tmp/swegemma_sandbox_784de7c9-132_m3dwcyd7/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 784de7c9-132, creating venv without pip: Command '['/tmp/swegemma_sandbox_784de7c9-132_m3dwcyd7/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 62872341-333, creating venv without pip: Command '['/tmp/swegemma_sandbox_62872341-333_0wjoxnxx/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 62872341-333, creating venv without pip: Command '['/tmp/swegemma_sandbox_62872341-333_0wjoxnxx/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 78174af1-d20, creating venv without pip: Command '['/tmp/swegemma_sandbox_78174af1-d20_bs1brp9y/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 78174af1-d20, creating venv without pip: Command '['/tmp/swegemma_sandbox_78174af1-d20_bs1brp9y/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 42bb9164-57d, creating venv without pip: Command '['/tmp/swegemma_sandbox_42bb9164-57d_fs_3n01r/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 42bb9164-57d, creating venv without pip: Command '['/tmp/swegemma_sandbox_42bb9164-57d_fs_3n01r/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c7235f20-be2, creating venv without pip: Command '['/tmp/swegemma_sandbox_c7235f20-be2_6_gj4d38/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c7235f20-be2, creating venv without pip: Command '['/tmp/swegemma_sandbox_c7235f20-be2_6_gj4d38/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 99130f8c-97c, creating venv without pip: Command '['/tmp/swegemma_sandbox_99130f8c-97c_jy4exyn6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 99130f8c-97c, creating venv without pip: Command '['/tmp/swegemma_sandbox_99130f8c-97c_jy4exyn6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c7df3a74-5cb, creating venv without pip: Command '['/tmp/swegemma_sandbox_c7df3a74-5cb_6hkfs6rh/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c7df3a74-5cb, creating venv without pip: Command '['/tmp/swegemma_sandbox_c7df3a74-5cb_6hkfs6rh/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5ef341b5-372, creating venv without pip: Command '['/tmp/swegemma_sandbox_5ef341b5-372_qwkmogpr/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5ef341b5-372, creating venv without pip: Command '['/tmp/swegemma_sandbox_5ef341b5-372_qwkmogpr/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 00cd9f5d-06e, creating venv without pip: Command '['/tmp/swegemma_sandbox_00cd9f5d-06e_l7mhwtj0/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 00cd9f5d-06e, creating venv without pip: Command '['/tmp/swegemma_sandbox_00cd9f5d-06e_l7mhwtj0/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8a25d8ee-a87, creating venv without pip: Command '['/tmp/swegemma_sandbox_8a25d8ee-a87_72y66j38/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8a25d8ee-a87, creating venv without pip: Command '['/tmp/swegemma_sandbox_8a25d8ee-a87_72y66j38/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8893ae90-a9e, creating venv without pip: Command '['/tmp/swegemma_sandbox_8893ae90-a9e_0phqnmtc/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8893ae90-a9e, creating venv without pip: Command '['/tmp/swegemma_sandbox_8893ae90-a9e_0phqnmtc/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 865bdcb9-7cd, creating venv without pip: Command '['/tmp/swegemma_sandbox_865bdcb9-7cd_magyx801/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 865bdcb9-7cd, creating venv without pip: Command '['/tmp/swegemma_sandbox_865bdcb9-7cd_magyx801/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+ERROR:asyncio:Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7c39f6b873b0>
+
+ERROR:asyncio:Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7c39f6b873b0>
+ERROR:asyncio:Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7c39f6cba990>
+
+ERROR:asyncio:Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7c39f6cba990>
+ERROR:asyncio:Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7c39f69f16d0>
+
+ERROR:asyncio:Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7c39f69f16d0>
+ERROR:asyncio:Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7c39f6b1bdd0>
+
+ERROR:asyncio:Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7c39f6b1bdd0>
+ERROR:asyncio:Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7c39f6cca090>
+
+ERROR:asyncio:Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7c39f6cca090>
+ERROR:asyncio:Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7c39f6ac3e90>
+
+ERROR:asyncio:Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7c39f6ac3e90>
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f579904a-a35, creating venv without pip: Command '['/tmp/swegemma_sandbox_f579904a-a35_nwn9p4zn/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f579904a-a35, creating venv without pip: Command '['/tmp/swegemma_sandbox_f579904a-a35_nwn9p4zn/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f212d672-cf1, creating venv without pip: Command '['/tmp/swegemma_sandbox_f212d672-cf1_rtxjmeeu/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f212d672-cf1, creating venv without pip: Command '['/tmp/swegemma_sandbox_f212d672-cf1_rtxjmeeu/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 618a1444-867, creating venv without pip: Command '['/tmp/swegemma_sandbox_618a1444-867__dcp0z_e/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 618a1444-867, creating venv without pip: Command '['/tmp/swegemma_sandbox_618a1444-867__dcp0z_e/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox bf29ec1f-aa4, creating venv without pip: Command '['/tmp/swegemma_sandbox_bf29ec1f-aa4_e3s0kpth/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox bf29ec1f-aa4, creating venv without pip: Command '['/tmp/swegemma_sandbox_bf29ec1f-aa4_e3s0kpth/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.harness.agent_runner:Task rich_3180 agent timed out.
+
+WARNING:swegemma.harness.agent_runner:Task rich_3180 agent timed out.
+WARNING:swegemma.harness.agent_runner:Task rich_3180 completed without explicit submit_patch call and no working tree modifications.
+
+WARNING:swegemma.harness.agent_runner:Task rich_3180 completed without explicit submit_patch call and no working tree modifications.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8c4f2b0b-10d, creating venv without pip: Command '['/tmp/swegemma_sandbox_8c4f2b0b-10d_m1q5u_zi/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8c4f2b0b-10d, creating venv without pip: Command '['/tmp/swegemma_sandbox_8c4f2b0b-10d_m1q5u_zi/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 079bd3a3-60a, creating venv without pip: Command '['/tmp/swegemma_sandbox_079bd3a3-60a_v2ym5g8p/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 079bd3a3-60a, creating venv without pip: Command '['/tmp/swegemma_sandbox_079bd3a3-60a_v2ym5g8p/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5db01a42-f2f, creating venv without pip: Command '['/tmp/swegemma_sandbox_5db01a42-f2f_fmtfv497/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5db01a42-f2f, creating venv without pip: Command '['/tmp/swegemma_sandbox_5db01a42-f2f_fmtfv497/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.harness.agent_runner:Task rich_3468 agent timed out.
+
+WARNING:swegemma.harness.agent_runner:Task rich_3468 agent timed out.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4ed2e65e-b16, creating venv without pip: Command '['/tmp/swegemma_sandbox_4ed2e65e-b16_8r_l26y7/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4ed2e65e-b16, creating venv without pip: Command '['/tmp/swegemma_sandbox_4ed2e65e-b16_8r_l26y7/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5376e986-b36, creating venv without pip: Command '['/tmp/swegemma_sandbox_5376e986-b36_c9mt64ue/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5376e986-b36, creating venv without pip: Command '['/tmp/swegemma_sandbox_5376e986-b36_c9mt64ue/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a3f44824-4dd, creating venv without pip: Command '['/tmp/swegemma_sandbox_a3f44824-4dd_xvlp9qs2/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a3f44824-4dd, creating venv without pip: Command '['/tmp/swegemma_sandbox_a3f44824-4dd_xvlp9qs2/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 994859e2-53b, creating venv without pip: Command '['/tmp/swegemma_sandbox_994859e2-53b_9tzy6nvm/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 994859e2-53b, creating venv without pip: Command '['/tmp/swegemma_sandbox_994859e2-53b_9tzy6nvm/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.harness.agent_runner:Task rich_3772 agent timed out.
+
+WARNING:swegemma.harness.agent_runner:Task rich_3772 agent timed out.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5a334f13-31e, creating venv without pip: Command '['/tmp/swegemma_sandbox_5a334f13-31e_o_rb4tfn/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5a334f13-31e, creating venv without pip: Command '['/tmp/swegemma_sandbox_5a334f13-31e_o_rb4tfn/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 9f2384dd-e5d, creating venv without pip: Command '['/tmp/swegemma_sandbox_9f2384dd-e5d_b6_hp_im/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 9f2384dd-e5d, creating venv without pip: Command '['/tmp/swegemma_sandbox_9f2384dd-e5d_b6_hp_im/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d1410ace-c34, creating venv without pip: Command '['/tmp/swegemma_sandbox_d1410ace-c34_woj5b8qf/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d1410ace-c34, creating venv without pip: Command '['/tmp/swegemma_sandbox_d1410ace-c34_woj5b8qf/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5bf50d66-3ab, creating venv without pip: Command '['/tmp/swegemma_sandbox_5bf50d66-3ab_jc1hu5pz/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5bf50d66-3ab, creating venv without pip: Command '['/tmp/swegemma_sandbox_5bf50d66-3ab_jc1hu5pz/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d0b79b98-f81, creating venv without pip: Command '['/tmp/swegemma_sandbox_d0b79b98-f81_htu6vuet/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d0b79b98-f81, creating venv without pip: Command '['/tmp/swegemma_sandbox_d0b79b98-f81_htu6vuet/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 84e22f0b-110, creating venv without pip: Command '['/tmp/swegemma_sandbox_84e22f0b-110_rs7f3ywf/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 84e22f0b-110, creating venv without pip: Command '['/tmp/swegemma_sandbox_84e22f0b-110_rs7f3ywf/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5362b00a-7e6, creating venv without pip: Command '['/tmp/swegemma_sandbox_5362b00a-7e6_neyb5luc/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 5362b00a-7e6, creating venv without pip: Command '['/tmp/swegemma_sandbox_5362b00a-7e6_neyb5luc/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox cfdc8e6f-cb6, creating venv without pip: Command '['/tmp/swegemma_sandbox_cfdc8e6f-cb6_l4wux8gk/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox cfdc8e6f-cb6, creating venv without pip: Command '['/tmp/swegemma_sandbox_cfdc8e6f-cb6_l4wux8gk/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 48cd53e4-bbc, creating venv without pip: Command '['/tmp/swegemma_sandbox_48cd53e4-bbc_ee99re5w/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 48cd53e4-bbc, creating venv without pip: Command '['/tmp/swegemma_sandbox_48cd53e4-bbc_ee99re5w/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e50ad8e3-e68, creating venv without pip: Command '['/tmp/swegemma_sandbox_e50ad8e3-e68__0nuzor6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e50ad8e3-e68, creating venv without pip: Command '['/tmp/swegemma_sandbox_e50ad8e3-e68__0nuzor6/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.harness.agent_runner:Task rich_3521 agent timed out.
+
+WARNING:swegemma.harness.agent_runner:Task rich_3521 agent timed out.
+WARNING:swegemma.harness.agent_runner:Task rich_3521 completed without explicit submit_patch call and no working tree modifications.
+
+WARNING:swegemma.harness.agent_runner:Task rich_3521 completed without explicit submit_patch call and no working tree modifications.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 269adc84-99e, creating venv without pip: Command '['/tmp/swegemma_sandbox_269adc84-99e_chcff1ct/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 269adc84-99e, creating venv without pip: Command '['/tmp/swegemma_sandbox_269adc84-99e_chcff1ct/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2b8e40ea-b15, creating venv without pip: Command '['/tmp/swegemma_sandbox_2b8e40ea-b15_ef60thf9/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2b8e40ea-b15, creating venv without pip: Command '['/tmp/swegemma_sandbox_2b8e40ea-b15_ef60thf9/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2a1f95f7-c03, creating venv without pip: Command '['/tmp/swegemma_sandbox_2a1f95f7-c03_y8okg7db/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2a1f95f7-c03, creating venv without pip: Command '['/tmp/swegemma_sandbox_2a1f95f7-c03_y8okg7db/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 17152b04-c9b, creating venv without pip: Command '['/tmp/swegemma_sandbox_17152b04-c9b_32q28cg3/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 17152b04-c9b, creating venv without pip: Command '['/tmp/swegemma_sandbox_17152b04-c9b_32q28cg3/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 046174ce-1bf, creating venv without pip: Command '['/tmp/swegemma_sandbox_046174ce-1bf_aq3422qb/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 046174ce-1bf, creating venv without pip: Command '['/tmp/swegemma_sandbox_046174ce-1bf_aq3422qb/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ede3f040-6a8, creating venv without pip: Command '['/tmp/swegemma_sandbox_ede3f040-6a8_lm3cwrg5/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ede3f040-6a8, creating venv without pip: Command '['/tmp/swegemma_sandbox_ede3f040-6a8_lm3cwrg5/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d52e7a6f-00c, creating venv without pip: Command '['/tmp/swegemma_sandbox_d52e7a6f-00c_mj9j9p03/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d52e7a6f-00c, creating venv without pip: Command '['/tmp/swegemma_sandbox_d52e7a6f-00c_mj9j9p03/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a09830d0-9e1, creating venv without pip: Command '['/tmp/swegemma_sandbox_a09830d0-9e1_mb6qyjty/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox a09830d0-9e1, creating venv without pip: Command '['/tmp/swegemma_sandbox_a09830d0-9e1_mb6qyjty/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c29e731d-69f, creating venv without pip: Command '['/tmp/swegemma_sandbox_c29e731d-69f_gq43w2h5/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c29e731d-69f, creating venv without pip: Command '['/tmp/swegemma_sandbox_c29e731d-69f_gq43w2h5/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 3c4b0ad5-9c4, creating venv without pip: Command '['/tmp/swegemma_sandbox_3c4b0ad5-9c4_0k56iqku/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 3c4b0ad5-9c4, creating venv without pip: Command '['/tmp/swegemma_sandbox_3c4b0ad5-9c4_0k56iqku/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8e39e4fb-384, creating venv without pip: Command '['/tmp/swegemma_sandbox_8e39e4fb-384_iwbkv1e_/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8e39e4fb-384, creating venv without pip: Command '['/tmp/swegemma_sandbox_8e39e4fb-384_iwbkv1e_/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 023523da-e2b, creating venv without pip: Command '['/tmp/swegemma_sandbox_023523da-e2b_w4j_uou5/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 023523da-e2b, creating venv without pip: Command '['/tmp/swegemma_sandbox_023523da-e2b_w4j_uou5/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ff2e2f84-783, creating venv without pip: Command '['/tmp/swegemma_sandbox_ff2e2f84-783_ituaj59n/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ff2e2f84-783, creating venv without pip: Command '['/tmp/swegemma_sandbox_ff2e2f84-783_ituaj59n/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b46cac4d-364, creating venv without pip: Command '['/tmp/swegemma_sandbox_b46cac4d-364_v3ema1lt/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b46cac4d-364, creating venv without pip: Command '['/tmp/swegemma_sandbox_b46cac4d-364_v3ema1lt/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2019d489-ede, creating venv without pip: Command '['/tmp/swegemma_sandbox_2019d489-ede_nllzlpdj/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2019d489-ede, creating venv without pip: Command '['/tmp/swegemma_sandbox_2019d489-ede_nllzlpdj/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ea60e4cc-a65, creating venv without pip: Command '['/tmp/swegemma_sandbox_ea60e4cc-a65_28zwtp1g/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ea60e4cc-a65, creating venv without pip: Command '['/tmp/swegemma_sandbox_ea60e4cc-a65_28zwtp1g/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d30f348e-5f2, creating venv without pip: Command '['/tmp/swegemma_sandbox_d30f348e-5f2_skmcabfw/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d30f348e-5f2, creating venv without pip: Command '['/tmp/swegemma_sandbox_d30f348e-5f2_skmcabfw/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c3b50964-d77, creating venv without pip: Command '['/tmp/swegemma_sandbox_c3b50964-d77_ufplntrj/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox c3b50964-d77, creating venv without pip: Command '['/tmp/swegemma_sandbox_c3b50964-d77_ufplntrj/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 7aaf9718-890, creating venv without pip: Command '['/tmp/swegemma_sandbox_7aaf9718-890_ipxqj78u/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 7aaf9718-890, creating venv without pip: Command '['/tmp/swegemma_sandbox_7aaf9718-890_ipxqj78u/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 37a7feaf-ba1, creating venv without pip: Command '['/tmp/swegemma_sandbox_37a7feaf-ba1_1g2mqj2j/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 37a7feaf-ba1, creating venv without pip: Command '['/tmp/swegemma_sandbox_37a7feaf-ba1_1g2mqj2j/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 27ff2b6d-54f, creating venv without pip: Command '['/tmp/swegemma_sandbox_27ff2b6d-54f_t_z6xtcr/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 27ff2b6d-54f, creating venv without pip: Command '['/tmp/swegemma_sandbox_27ff2b6d-54f_t_z6xtcr/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 7dc9eef7-873, creating venv without pip: Command '['/tmp/swegemma_sandbox_7dc9eef7-873_0ged3no2/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 7dc9eef7-873, creating venv without pip: Command '['/tmp/swegemma_sandbox_7dc9eef7-873_0ged3no2/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2fbbcd6c-911, creating venv without pip: Command '['/tmp/swegemma_sandbox_2fbbcd6c-911_ydowf5kf/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2fbbcd6c-911, creating venv without pip: Command '['/tmp/swegemma_sandbox_2fbbcd6c-911_ydowf5kf/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4ba6dc80-6e0, creating venv without pip: Command '['/tmp/swegemma_sandbox_4ba6dc80-6e0_rx_l0tc8/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 4ba6dc80-6e0, creating venv without pip: Command '['/tmp/swegemma_sandbox_4ba6dc80-6e0_rx_l0tc8/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 749f0638-7cf, creating venv without pip: Command '['/tmp/swegemma_sandbox_749f0638-7cf_3j4fhfy7/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 749f0638-7cf, creating venv without pip: Command '['/tmp/swegemma_sandbox_749f0638-7cf_3j4fhfy7/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 98d0fa9a-f5d, creating venv without pip: Command '['/tmp/swegemma_sandbox_98d0fa9a-f5d_nqha1aph/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 98d0fa9a-f5d, creating venv without pip: Command '['/tmp/swegemma_sandbox_98d0fa9a-f5d_nqha1aph/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b377e75e-ec1, creating venv without pip: Command '['/tmp/swegemma_sandbox_b377e75e-ec1_57zkoya4/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox b377e75e-ec1, creating venv without pip: Command '['/tmp/swegemma_sandbox_b377e75e-ec1_57zkoya4/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 960d6cb2-70f, creating venv without pip: Command '['/tmp/swegemma_sandbox_960d6cb2-70f__h_jz9zp/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 960d6cb2-70f, creating venv without pip: Command '['/tmp/swegemma_sandbox_960d6cb2-70f__h_jz9zp/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 81c72eb9-89f, creating venv without pip: Command '['/tmp/swegemma_sandbox_81c72eb9-89f_22wx5uxe/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 81c72eb9-89f, creating venv without pip: Command '['/tmp/swegemma_sandbox_81c72eb9-89f_22wx5uxe/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.harness.agent_runner:Task rich_3063 agent timed out.
+
+WARNING:swegemma.harness.agent_runner:Task rich_3063 agent timed out.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ecbc5d25-9a9, creating venv without pip: Command '['/tmp/swegemma_sandbox_ecbc5d25-9a9_4pazvxmw/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ecbc5d25-9a9, creating venv without pip: Command '['/tmp/swegemma_sandbox_ecbc5d25-9a9_4pazvxmw/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 1534f2c6-822, creating venv without pip: Command '['/tmp/swegemma_sandbox_1534f2c6-822_6ldu4_br/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 1534f2c6-822, creating venv without pip: Command '['/tmp/swegemma_sandbox_1534f2c6-822_6ldu4_br/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 25d8832e-daa, creating venv without pip: Command '['/tmp/swegemma_sandbox_25d8832e-daa_zsc_rn0y/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 25d8832e-daa, creating venv without pip: Command '['/tmp/swegemma_sandbox_25d8832e-daa_zsc_rn0y/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+22:22:14 RUN_DONE nb5_contract_full: resolved 30/71 in 323 min
+22:22:14 $ cd /kaggle/working/results && tar -czf /kaggle/working/nb5_contract_full.tgz nb5_contract_full
+22:22:14 SKIP nb5_t1_full: session budget used
+22:22:14 SKIP nb5_tk2k_full: session budget used
+22:22:23 ALL_DONE after 10.67 h
+/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 131204 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 505167 bytes to __results__.html
