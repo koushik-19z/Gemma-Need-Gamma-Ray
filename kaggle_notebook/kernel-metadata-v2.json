@@ -1,0 +1,15 @@
+{
+ "id": "koushikrudra/gemma4-swe-agent-v2-budget",
+ "title": "Gemma4 SWE Agent v2 Budget",
+ "code_file": "gemma4-swe-agent-v2-budget.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": "true",
+ "enable_gpu": "false",
+ "enable_internet": "false",
+ "competition_sources": [
+  "gemma-4-developer-agent"
+ ],
+ "dataset_sources": [],
+ "kernel_sources": []
+}
