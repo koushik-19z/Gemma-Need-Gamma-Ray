@@ -31,3 +31,7 @@ python tools/preflight.py submission_v1 --zip submission_v1.zip
 python tools/make_notebook.py
 kaggle kernels push -p kaggle_notebook
 ```
+
+## Win plan (Nov 4)
+
+`plan/WIN_PLAN.md` is the live roadmap: leaderboard math, the 66% budget-wall diagnosis, ranked levers, the v2 bundle (preflight-verified on adk_submission 0.2.13 / swegemma 0.2.11), the submission ladder, the LoRA SFT track, paper-track outline, and the slot calendar. Notebook builder: `kaggle_notebook/gemma4-swe-agent-v2-budget.ipynb` (CPU, emits submission.zip). Preflight for the current wheelhouse: `tools/preflight_v2.py`.
