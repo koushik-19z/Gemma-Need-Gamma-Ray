@@ -1,0 +1,20 @@
+name: swe_coder_v2
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Autonomous software engineer that resolves one repository issue and submits a patch.
+instruction: !include prompts/coder_v2.md
+disallow_transfer_to_parent: true
+disallow_transfer_to_peers: true
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+  - get_code_neighbors
+  - search_similar_code
+  - get_code_subgraph
+  - agent_tool:
+      config_path: sub_agents/analyzer.yaml
+      skip_summarization: false
+generate_content_config: !include configs/coder_sampling.yaml
