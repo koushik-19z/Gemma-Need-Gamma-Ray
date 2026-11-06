@@ -1,0 +1,15 @@
+{
+ "id": "koushikrudra/gemma4-v1-1-early-submit",
+ "title": "Gemma4 v1.1 early-submit",
+ "code_file": "gemma4-v11-earlysubmit.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": "true",
+ "enable_gpu": "false",
+ "enable_internet": "false",
+ "competition_sources": [
+  "gemma-4-developer-agent"
+ ],
+ "dataset_sources": [],
+ "kernel_sources": []
+}
