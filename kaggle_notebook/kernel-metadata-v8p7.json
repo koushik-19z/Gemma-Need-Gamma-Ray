@@ -1,0 +1,15 @@
+{
+ "id": "koushikrudra/gemma4-v8-7min",
+ "title": "gemma4-v8-7min",
+ "code_file": "gemma4-v8-7min.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": "true",
+ "enable_gpu": "false",
+ "enable_internet": "false",
+ "competition_sources": [
+  "gemma-4-developer-agent"
+ ],
+ "dataset_sources": [],
+ "kernel_sources": []
+}
